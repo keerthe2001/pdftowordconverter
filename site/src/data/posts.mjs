@@ -4,6 +4,90 @@ const T = (slug, name) => `<div class="cta-box"><strong>Try it now:</strong> <a 
 
 export const POSTS = [
   {
+    slug: "watermark-id-proof-before-sharing", tool: "watermark-pdf", date: "2026-12-01",
+    title: "How to Watermark an ID Proof Copy Before Sharing It",
+    description: "Watermark an ID proof copy such as Aadhaar or PAN with its purpose, the recipient and the date before you share it. Tested free steps that run on your device.",
+    image: { src: "/images/blog/watermark-id-proof-before-sharing/id-proof-copy-before-and-after-watermark.webp", alt: "A sample identity card printout shown twice: a plain copy, and a marked copy with FOR KYC ONLY repeated across both sides of the card and a line reading Copy given to Demo Bank for KYC only, 01 Dec 2026", width: 1200, height: 630 },
+    body: `
+<p>A landlord wants your Aadhaar. A new employer's HR team asks for a PAN card copy on WhatsApp. A broker needs "any ID proof" for a form. Once that copy leaves your phone, you have no say in where it goes next. Before you send it, you can watermark ID proof copies with what they are for, who they went to and the date, so a copy given for one job can't quietly be passed off for another.</p>
+<p>This guide gives the exact settings that worked in our free tools, the ones that didn't, and what a watermark can and can't protect you from. We tested every step on a made-up sample card. The tools used here run in your browser, so your card is not uploaded to us.</p>
+
+<h2>What a watermark on an ID copy does, and what it doesn't</h2>
+<p>A watermark is text printed across the page, usually faint and at an angle. On an ID copy it does three useful things:</p>
+<ul>
+<li><strong>It records the purpose.</strong> Anyone looking at the copy can see it was given "for KYC" or "for a rental agreement", not as a general-purpose ID.</li>
+<li><strong>It ties the copy to one recipient and one date.</strong> If the same copy turns up somewhere else, the mark shows where it came from.</li>
+<li><strong>It makes reuse awkward.</strong> To use your copy for an unrelated form, someone would first have to remove or hide the mark, and a careful reviewer would notice.</li>
+</ul>
+<p>It does not hide your number, photo or address. Everything on the card stays readable, because the recipient needs to read it. If they only need part of the card, remove the rest as well. Our guide to <a href="/blog/how-to-redact-confidential-info-in-a-pdf-before-sharing">redacting a PDF</a> shows how to take out the first eight digits of an Aadhaar number properly, instead of just covering them.</p>
+
+<h2>What to write on the copy</h2>
+<p>To watermark ID proof copies well, you need two pieces of text, and they work best as two separate marks:</p>
+<ol>
+<li><strong>A short purpose mark repeated across the page,</strong> such as <code>FOR KYC ONLY</code>, <code>RENTAL ONLY</code> or <code>JOINING ONLY</code>. Keep it to about a dozen characters. The test below shows what happens with longer text.</li>
+<li><strong>One full line in small text</strong> in a blank part of the page, saying who received the copy, what for, and when. For example: <code>Copy given to Demo Bank for KYC only, 01 Dec 2026</code>.</li>
+</ol>
+<p>Type both in English letters. The watermark and text tools use the standard PDF fonts, which only cover Latin characters. When we tried <code>केवल KYC हेतु</code>, "KYC" printed normally and each Hindi word came out as a row of question marks.</p>
+
+<h2>How to watermark an ID proof copy, step by step</h2>
+<ol>
+<li><strong>Get the copy as a PDF.</strong> If you downloaded the card as a PDF, use that file. If you only have photos of the card, put them into one PDF with <a href="/jpg-to-pdf">JPG to PDF</a>, or photograph the card with <a href="/scan-to-pdf">Scan to PDF</a>.</li>
+<li><strong>Open <a href="/watermark-pdf">Add Watermark</a> and choose the file.</strong> If the PDF has a password, the tool asks for it. The password is used only on your device, and the watermarked copy keeps the same password.</li>
+<li><strong>Set the purpose mark.</strong> Leave <em>Watermark type</em> on <em>Text</em> and replace the default "CONFIDENTIAL" with your purpose, for example <code>FOR KYC ONLY</code>. Set <em>Text size</em> to <em>Small</em>, <em>Position</em> to <em>Tiled (mosaic)</em>, <em>Rotation</em> to <em>45°</em> and <em>Transparency</em> to <em>Light</em> or <em>Medium</em>. Leave <em>Layer</em> on <em>Over content</em>.</li>
+<li><strong>Click <em>Add watermark</em> and download.</strong> There is no live preview, so open the downloaded file before you go on. The mark should cross every part of the card, and every detail should still be readable.</li>
+<li><strong>Add the full line in Edit PDF.</strong> Open <a href="/edit-pdf">Edit PDF</a> with the watermarked file, set <em>Size</em> to 10 or 12 pt, click <em>T Add text</em> and type the line. Move it into a blank strip next to or below the card: drag the box by its dotted border, or select it and use the arrow keys (hold Shift to move ten points at a time). Click <em>Save changes</em> and download.</li>
+<li><strong>Burn the marks in.</strong> This step is worth doing for any copy you email or send on WhatsApp. Convert the file with <a href="/pdf-to-jpg">PDF to JPG</a>, then put the JPG back into a PDF with <a href="/jpg-to-pdf">JPG to PDF</a>. The page and the marks become one image, so the marks can no longer be selected and deleted. The test below explains why that matters.</li>
+<li><strong>Check the size and rename.</strong> If the recipient has a size limit, <a href="/compress-pdf">Compress PDF</a> brings the file down. Give it a name that says where it went, such as <code>id-copy-demo-bank-kyc-01dec2026.pdf</code>, so you can tell your copies apart later.</li>
+</ol>
+<figure><img src="/images/blog/watermark-id-proof-before-sharing/add-watermark-tiled-for-kyc-only-settings.webp" alt="Add Watermark settings panel with the text FOR KYC ONLY, text size Small, position Tiled (mosaic), rotation 45 degrees, transparency Medium and layer Over content, next to the resulting A4 page showing six small diagonal repeats of FOR KYC ONLY" width="1200" height="760" loading="lazy" decoding="async"><figcaption>Steps 3 and 4: the settings that worked, and the page they produced.</figcaption></figure>
+${T("watermark-pdf", "Add Watermark")}
+
+<h2>Our test: which settings worked and which didn't</h2>
+<p>We made a printout of a fictional identity card, with the front and back side by side at the top of an A4 page and the rest of the page blank. Downloaded ID cards often fill only part of the page like this. Then we tried different settings on it:</p>
+<ul>
+<li><strong>Centre, Medium, a 44-character line</strong> (<code>COPY FOR KYC AT DEMO BANK ONLY - 01 DEC 2026</code>): the text ran off both edges of the page and went through the empty middle. It barely touched the cards.</li>
+<li><strong>Tiled, Small, a 39-character line:</strong> the repeats ran into each other, and none of them could be read.</li>
+<li><strong>Tiled, Medium, <code>FOR KYC ONLY</code>:</strong> still too big. The repeats overlapped and ran off the page.</li>
+<li><strong>Tiled, Small, <code>FOR KYC ONLY</code>:</strong> six clean repeats in a grid of two columns and three rows, with one crossing each side of the card. These are the settings in the steps above.</li>
+<li><strong>Behind content:</strong> the watermark vanished completely. Our test page had a white background painted over the whole page, which hid anything placed behind it. A scan-style page, where a photo covers the whole page, gave the same result.</li>
+</ul>
+<figure><img src="/images/blog/watermark-id-proof-before-sharing/watermark-position-test-centre-vs-tiled.webp" alt="Three versions of the same sample ID printout: a long centred watermark that runs off the page and misses the cards, a long tiled watermark whose repeats overlap into an unreadable mess, and a short tiled FOR KYC ONLY watermark in small text that crosses both sides of the card cleanly" width="1200" height="656" loading="lazy" decoding="async"><figcaption>Same page, three settings. Only short text, tiled at Small size, covered the card and stayed readable.</figcaption></figure>
+<p>Two more results matter for your safety:</p>
+<ul>
+<li><strong>The watermark is real text, not part of the picture.</strong> When we extracted the text from the watermarked PDF, the letters of "FOR KYC ONLY" came out along with the card's own text. So anyone with a PDF editor could select the watermark and delete it. After the JPG round trip in step 6, the PDF contained no text at all, only an image of the page.</li>
+<li><strong>Burning in makes the file bigger.</strong> The watermarked PDF was 36 KB. PDF to JPG at the default <em>Normal (150 DPI)</em> gave a 1242 × 1756 pixel JPG of 174 KB, and the PDF made from it was 178 KB. Compress PDF on <em>Recommended</em> brought that down to 93 KB, and the name, the card number and the recipient line were still sharp when we zoomed in.</li>
+</ul>
+<figure><img src="/images/blog/watermark-id-proof-before-sharing/edit-pdf-add-recipient-and-date-line.webp" alt="Edit PDF with the watermarked sample card open and a text box placed just below the card reading Copy given to Demo Bank for KYC only, 01 Dec 2026, with the Add text button, font Helvetica and size 12 pt in the side panel" width="1200" height="640" loading="lazy" decoding="async"><figcaption>Step 5: the recipient, purpose and date added as one small line under the card.</figcaption></figure>
+
+<h2>When the recipient wants a JPG</h2>
+<p>Do all the steps in PDF, then stop after the PDF to JPG part of step 6. That JPG is your marked copy. If the card is on two pages, you get one JPG per page in a ZIP file. If the image is too large to send, choose <em>Screen (96 DPI)</em> in PDF to JPG for a smaller file, and check that the card number is still readable.</p>
+
+<h2>Common mistakes and how to fix them</h2>
+<ul>
+<li><strong>The watermark misses the card.</strong> You used <em>Centre</em> or a corner position on a page where the card fills only part of the page. Switch to <em>Tiled (mosaic)</em>.</li>
+<li><strong>The words overlap into a blur.</strong> The text is too long or too large for tiling. Cut it to about 12 characters and choose <em>Small</em>. Put the longer details in the separate Edit PDF line.</li>
+<li><strong>Nothing seems to have changed.</strong> Check that <em>Layer</em> is set to <em>Over content</em>. <em>Behind content</em> is hidden on scans and on pages with a white background.</li>
+<li><strong>The details are hard to read.</strong> Choose <em>Light</em> transparency or a paler colour. A copy the recipient can't read is no use to them.</li>
+<li><strong>Hindi or another Indian script shows as question marks.</strong> Type the marks in English, as explained above.</li>
+<li><strong>The recipient is asked for a password.</strong> The watermarked copy keeps the original's password. If they shouldn't need one, remove it from your own file with <a href="/unlock-pdf">Unlock PDF</a>. The burned-in copy from step 6 has no password either, because it is a new PDF made from an image.</li>
+<li><strong>Only the front got the full line.</strong> Leave <em>Pages</em> empty in Add Watermark so every page is marked. In Edit PDF, use the › button above the page to move to the next page and add the line there too.</li>
+</ul>
+
+<h2>When not to watermark</h2>
+<p>Follow the instructions of whoever asks for the document. Government recruitment and exam portals usually ask for clean scans in a set format and size, so don't add your own marks to those uploads unless the notification asks for them. For those forms, our guide to <a href="/blog/self-attest-documents-online">self-attesting documents for online forms</a> is the one to follow. A purpose watermark is for copies you hand to private parties: landlords, employers, brokers, hotels, travel agents and housing societies.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Will a bank or employer accept a watermarked copy?</h3>
+<p>We can't promise that every office will. Keep the marks light and every detail readable. If they turn it down, ask them what they need instead of sending an unmarked copy straight away. Where a masked Aadhaar is accepted, that hides even more; our redaction guide linked above covers it.</p>
+<h3>Can someone remove the watermark?</h3>
+<p>From an ordinary PDF, yes, because the mark is stored as text that a PDF editor can delete. After the JPG round trip in step 6, the mark is part of the image, so it would have to be painted out of the picture instead. No watermark is impossible to remove. The aim is to make misuse obvious, not impossible.</p>
+<h3>Should I make a new copy for each person?</h3>
+<p>Yes. Each copy should carry its own recipient and date. Reusing one marked "for Demo Bank" when you send it to a landlord defeats the point.</p>
+<h3>Is my ID card uploaded anywhere?</h3>
+<p>No. Add Watermark, Edit PDF, PDF to JPG, JPG to PDF and Compress PDF all work inside your browser, so the card stays on your device.</p>
+`,
+  },
+  {
     slug: "self-attest-documents-online", tool: "sign-pdf", date: "2026-11-28",
     title: "How to Self-Attest Documents Online for Form Uploads",
     description: "Self-attest documents online for a job or admission portal: add \"Self-attested\", your signature and the date to a scan, then fit the KB limit. Free.",
