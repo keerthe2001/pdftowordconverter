@@ -128,3 +128,22 @@ Still to request: /blog/copy-hindi-text-from-pdf, /blog/please-upload-a-valid-pd
 /blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
 /blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
 /exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
+
+## 2026-12-02 (blocked: owner's Chrome not reachable)
+
+The Claude in Chrome extension reported no connected browser, so this run could not open Search
+Console or check any live page (the shell cannot reach pdftowordconverter.in). No performance,
+indexing, sitemap or 404-validation data was read, no live checks ran, and no indexing requests
+were sent. The last successful Search Console read was on 2026-11-18; from 2026-11-21 to
+2026-11-27 the owner's account had lost access to the property.
+
+Blog posts still waiting for a live check: /blog/self-attest-documents-online (2026-11-28) and
+/blog/watermark-id-proof-before-sharing (2026-12-01).
+
+Changed: nothing on the site.
+
+Still to request: /blog/watermark-id-proof-before-sharing, /blog/self-attest-documents-online,
+/blog/copy-hindi-text-from-pdf, /blog/please-upload-a-valid-pdf-file-error,
+/blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
+/blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
+/exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
