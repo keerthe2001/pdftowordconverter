@@ -4,6 +4,92 @@ const T = (slug, name) => `<div class="cta-box"><strong>Try it now:</strong> <a 
 
 export const POSTS = [
   {
+    slug: "convert-pdf-to-editable-ppt", tool: "pdf-to-powerpoint", date: "2026-12-04",
+    title: "Convert PDF to Editable PPT: What Changes and How to Fix It",
+    description: "Convert PDF to editable PPT slides for free, and see what really becomes editable. Real test results for text, tables, charts and scans, plus how to fix each.",
+    image: { src: "/images/blog/convert-pdf-to-editable-ppt/pdf-slide-vs-pptx-slide-one-text-box-per-line.webp", alt: "A test slide titled Why harvest rainwater shown as a PDF page and as the converted PowerPoint slide, with a pink outline around each of its five separate text boxes: the title and one box per bullet line", width: 1200, height: 630 },
+    body: `
+<p>Your teacher shares the seminar slides as a PDF. A senior sends last year's presentation, but only as a PDF. You need to change a few slides before your own talk, and retyping everything is the last thing you want. To convert PDF to editable PPT, you need a converter that turns the text back into text boxes instead of flat pictures. Our free <a href="/pdf-to-powerpoint">PDF to PowerPoint</a> tool does that, but "editable" comes with catches that converter pages rarely spell out.</p>
+<p>So we tested it. We made a five-slide deck, saved it as a PDF, converted it back and checked what every part of every slide had become. Below are the results, the steps, and how to repair the parts that don't come back the way you'd hope.</p>
+
+<h2>What we tested, and what came back</h2>
+<p>The test deck was a made-up seminar on rainwater harvesting. It had a title slide, a slide of bullet points, a slide with a drawing and numbered steps, a cost table and a column chart. We exported it to PDF, then converted that PDF using LibreOffice's PDF import, the same import our converter runs on its server. Then we opened the .pptx and listed every shape on every slide.</p>
+<ul>
+<li><strong>The look survived.</strong> All five slides looked the same as the PDF pages. We got one slide per page, and the slides kept the widescreen 16:9 size.</li>
+<li><strong>Text is editable, one line at a time.</strong> Font, size and colour came through, but every line became its own text box. The bullet slide, a title and four one-line bullets, became five separate boxes.</li>
+<li><strong>The boxes don't wrap.</strong> Each text box was saved with wrapping switched off, so if you make a sentence longer it keeps going in one line instead of dropping to the next.</li>
+<li><strong>Pictures stay pictures.</strong> The drawing came back as an image you can move, resize or replace.</li>
+<li><strong>Tables are no longer tables.</strong> The cost table came back as coloured rectangles and lines, with the text of each cell in its own box: 17 boxes for 17 filled cells. You can change a figure, but you can't add a row or let PowerPoint resize the columns.</li>
+<li><strong>Charts lose their data.</strong> The bars and gridlines became plain shapes, and each axis label became a text box. There is no chart behind them, so you can't type a new value and watch a bar grow.</li>
+</ul>
+<figure><img src="/images/blog/convert-pdf-to-editable-ppt/pdf-to-ppt-test-bullets-table-chart-results.webp" alt="Three converted test slides with every shape outlined: bullet points with one pink text box per line, a cost table where each cell's text is a separate text box over orange drawn cells, and a column chart whose bars and gridlines are orange drawn shapes with pink text boxes for the axis labels" width="1200" height="395" loading="lazy" decoding="async"><figcaption>What our test slides turned into. Pink: text boxes. Orange: drawn rectangles and lines.</figcaption></figure>
+<p>We also converted a page of class notes, a Word document saved as PDF. It became a single tall portrait slide with 13 text boxes, one for the heading and one for each line of the paragraphs, with the body text at 11 pt. The text was all there, but in no state to present. More on that below.</p>
+
+<h2>How to convert PDF to editable PPT, step by step</h2>
+<ol>
+<li><strong>Check the file first.</strong> If the PDF asks for a password when you open it, make an unlocked copy of your own file with <a href="/unlock-pdf">Unlock PDF</a>, because the converter can't open a locked file. The limit is 20 MB per file. A bigger file can be made smaller with <a href="/compress-pdf">Compress PDF</a> or divided with <a href="/split-pdf">Split PDF</a>.</li>
+<li><strong>Keep only the pages you need.</strong> The tool converts the whole PDF. If you need just three slides from a long deck, pull them out first with <a href="/extract-pages">Extract Pages</a>. You get fewer slides to clean up.</li>
+<li><strong>Open <a href="/pdf-to-powerpoint">PDF to PowerPoint</a> and choose the file.</strong> Then click <em>Convert to PowerPoint</em>.</li>
+<li><strong>Wait for the server if it was asleep.</strong> The converter runs on a free server that sleeps when nobody has used it for a while. The page tells you when it is starting up, which usually takes 30 to 60 seconds. After that, conversions are quick.</li>
+<li><strong>Download the .pptx and open it.</strong> PowerPoint, LibreOffice Impress and Google Slides (after you upload the file to Google Drive) can all open it.</li>
+<li><strong>Go through the slides before you edit anything.</strong> Click on the text of each slide. If you can select single lines, you have text boxes. If clicking selects the whole slide as one image, that page was a scan, and the section on scanned PDFs below applies.</li>
+</ol>
+<figure><img src="/images/blog/convert-pdf-to-editable-ppt/pdf-to-powerpoint-tool-file-selected.webp" alt="The PDF to PowerPoint tool page with the file rainwater-seminar.pdf of 46 KB selected and the Convert to PowerPoint button in the side panel, with a note that files are converted with LibreOffice and deleted as soon as the conversion finishes" width="1200" height="540" loading="lazy" decoding="async"><figcaption>Step 3: the test PDF selected and ready to convert.</figcaption></figure>
+${T("pdf-to-powerpoint", "PDF to PowerPoint")}
+
+<h2>Fixing the slides after conversion</h2>
+<p>This is where most of the work is. These fixes are for PowerPoint; LibreOffice Impress and Google Slides have similar options under slightly different names.</p>
+<ul>
+<li><strong>See what is on the slide.</strong> In PowerPoint, open <em>Home → Arrange → Selection Pane</em>. It lists every text box and shape, which helps on a converted table or chart where dozens of pieces sit on top of each other.</li>
+<li><strong>Join the lines of a paragraph or list.</strong> Copy the text from the second and later boxes, paste it into the first box, and delete the empty boxes. Then right-click the box, choose <em>Format Shape</em>, open <em>Text Options → Text Box</em> and tick <em>Wrap text in shape</em>, so the text flows to a new line when you edit it. If each line starts with a typed bullet sign, delete those signs and use the <em>Bullets</em> button so wrapped lines line up properly.</li>
+<li><strong>Rebuild tables you need to change.</strong> Drag a selection box around the old table to select all its pieces and press Delete. Then use <em>Insert → Table</em> and type or paste the values in. For a small table this is faster than editing 17 loose boxes.</li>
+<li><strong>Rebuild charts.</strong> Note the values from the original PDF or from your source, delete the converted bars, and use <em>Insert → Chart</em> to make a real chart you can update.</li>
+<li><strong>Make the fonts match.</strong> If the PDF used a font your computer doesn't have, PowerPoint shows a substitute and spacing can shift. Select all the text on a slide and pick one font you do have.</li>
+<li><strong>Replace pictures freely.</strong> Images came through as normal pictures, so right-click and use <em>Change Picture</em> if you want your own photo in the same place.</li>
+</ul>
+
+<h2>Scanned PDFs: what happens and what works</h2>
+<p>A scanned or photographed slide has no text inside it, only a picture of text. When we converted a scanned copy of our bullet slide, the result was one picture filling the slide and nothing to edit.</p>
+<p>Running <a href="/ocr-pdf">OCR PDF</a> first and then converting the result does not fix this. OCR adds an invisible layer of recognised text over the scan, which is what makes a scanned PDF searchable. The converter turns that hidden layer into ordinary visible text boxes and puts them on top of the picture. In our test every line appeared twice, slightly out of line, the bullet signs were read as the letter "e", and the text boxes used a placeholder font called GlyphLessFont.</p>
+<figure><img src="/images/blog/convert-pdf-to-editable-ppt/scanned-pdf-to-ppt-with-and-without-ocr.webp" alt="Two converted versions of a scanned bullet slide: on the left a clean slide that is a single picture with nothing editable, on the right the same slide after OCR where the recognised text sits on top of the picture so every line appears twice and overlaps" width="1200" height="464" loading="lazy" decoding="async"><figcaption>Left: a scan converts to one picture. Right: after OCR, the hidden text becomes visible on top of the picture.</figcaption></figure>
+<p>What works better for scanned slides:</p>
+<ol>
+<li>Open the scanned PDF in <a href="/ocr-pdf">OCR PDF</a>, pick the document's language, and set <em>Output</em> to <em>Text file (.txt)</em>. Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Odia and Urdu are on the list, as well as English.</li>
+<li>Copy the text you need from the .txt file into fresh slides, and correct any misread words as you go.</li>
+<li>For diagrams and photos, convert the pages with <a href="/pdf-to-jpg">PDF to JPG</a> at <em>High (220 DPI)</em>, insert the images into your slides and crop them in PowerPoint.</li>
+</ol>
+<p>If Hindi text from a typed (not scanned) PDF pastes as strange symbols, the PDF uses an old font. Our guide to <a href="/blog/copy-hindi-text-from-pdf">copying Hindi text from a PDF</a> explains the fix.</p>
+
+<h2>When PDF to PPT is the wrong tool</h2>
+<ul>
+<li><strong>Notes, reports and question papers.</strong> As our notes test showed, a portrait document page becomes one portrait slide full of small single-line boxes. Use <a href="/pdf-to-word">PDF to Word</a> instead, which keeps paragraphs together, and copy the points you need into your slides.</li>
+<li><strong>Handouts with several slides printed on each page.</strong> Each PDF page becomes one slide, so all the small slides on a page end up together on one big slide. Ask for the one-slide-per-page PDF, or better, the original .pptx.</li>
+<li><strong>You only need to show the slides, not change them.</strong> Present the PDF in full-screen mode, or put chosen pages into your own deck as images with PDF to JPG. No clean-up needed.</li>
+</ul>
+<p>When your edited deck is ready and the college portal or your guide wants a PDF, turn it back into one with <a href="/powerpoint-to-pdf">PowerPoint to PDF</a>.</p>
+
+<h2>Common problems and fixes</h2>
+<ul>
+<li><strong>"Conversion failed. The file may be damaged or password-protected."</strong> The page may ask for the PDF's password, but the converter still can't open a locked file. Remove the password from your copy with Unlock PDF. If the PDF has no password and still fails, try <a href="/repair-pdf">Repair PDF</a> and convert the repaired copy.</li>
+<li><strong>"…is larger than 20 MB, the limit for this converter."</strong> Compress the PDF, or split it and convert the parts one by one.</li>
+<li><strong>Every slide is one picture.</strong> The PDF was scanned or saved as images. Use the OCR text-file method above.</li>
+<li><strong>Text runs off the edge after you type.</strong> Wrapping is off in converted text boxes. Tick <em>Wrap text in shape</em> as described above.</li>
+<li><strong>Words appear twice and overlap.</strong> You converted a PDF that had been through OCR. Delete those text boxes and keep the picture, or start again with the text-file method.</li>
+<li><strong>The slides are portrait.</strong> The PDF pages were portrait. Changing the slide size in PowerPoint only scales what is there; it won't turn a page of lines into a slide layout, so rebuild those slides on a widescreen layout.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Is the converted PPT fully editable?</h3>
+<p>The text is, line by line, and pictures can be moved or replaced. Tables and charts come back as drawn shapes with separate text boxes, not as real PowerPoint tables or charts, so you can change their words and numbers but not their structure or data.</p>
+<h3>Can I do this on my phone?</h3>
+<p>The conversion works in a phone browser. Cleaning up dozens of small text boxes is much easier on a laptop, though, so plan the editing for a bigger screen if you can.</p>
+<h3>Is my file stored anywhere?</h3>
+<p>This tool needs our server, so the PDF is uploaded, converted with LibreOffice and deleted as soon as the conversion finishes. Tools such as Unlock PDF, Extract Pages, OCR PDF and PDF to JPG work inside your browser, so files you prepare with them stay on your device.</p>
+<h3>Why are my bullet points separate boxes?</h3>
+<p>A PDF stores text as lines placed at exact positions on the page. It doesn't record which lines belonged to one paragraph or list, so the converter puts each line in its own box at the same position. Joining them, as shown above, takes a minute per slide.</p>
+`,
+  },
+  {
     slug: "watermark-id-proof-before-sharing", tool: "watermark-pdf", date: "2026-12-01",
     title: "How to Watermark an ID Proof Copy Before Sharing It",
     description: "Watermark an ID proof copy such as Aadhaar or PAN with its purpose, the recipient and the date before you share it. Tested free steps that run on your device.",
