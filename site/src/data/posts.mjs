@@ -4,6 +4,96 @@ const T = (slug, name) => `<div class="cta-box"><strong>Try it now:</strong> <a 
 
 export const POSTS = [
   {
+    slug: "rotate-pdf-permanently", tool: "rotate-pdf", date: "2026-12-10",
+    title: "Rotate PDF Permanently: Stop Pages Turning Back",
+    description: "Rotate PDF permanently so a sideways scan stays upright after you save, reopen or upload it. Free steps, a real test, and what the rotated copy leaves out.",
+    image: { src: "/images/blog/rotate-pdf-permanently/rotate-pdf-permanently-before-and-after-sample-pages.webp", alt: "Three pages of a made-up test PDF before and after rotation: before, the marksheet on page 2 is sideways and the certificate on page 3 is upside down; after, all three pages are upright", width: 1200, height: 630 },
+    body: `
+<p>You scan your marksheet with your phone, and one page comes out sideways. You open the PDF, press the rotate button, and it looks fine. Then you close it, open it again, or upload it to the admission portal, and the page is sideways again. What you need is a way to rotate PDF permanently, which means writing the turn into the file itself. The rotate button in most PDF viewers doesn't do that.</p>
+<p>This guide explains why the rotation keeps resetting, shows how to fix it with our free <a href="/rotate-pdf">Rotate PDF</a> tool, and reports what happened when we ran a test file through it, including two things the rotated copy does not keep.</p>
+
+<h2>Why your rotation keeps resetting</h2>
+<p>A PDF viewer has two different kinds of rotation, and they look the same on screen.</p>
+<ul>
+<li><strong>Rotating the view.</strong> This turns the page in your window only. The file on your phone or computer is not touched. Adobe's own <a href="https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/rotate-pages.html" rel="noopener" target="_blank">help page on rotating pages</a> describes View → Rotate View in Acrobat as a temporary change: the original orientation comes back the next time you open the PDF.</li>
+<li><strong>Rotating the page.</strong> This changes a setting stored with each page, which tells every PDF reader which way up to show it. Once that setting is saved, the page opens the right way for you, for the person you email it to and for the portal that receives it.</li>
+</ul>
+<p>If you pressed rotate and the viewer never asked you to save, or you saved and the page still turned back, you were most likely rotating the view. The quickest test is the one that caught you out: close the file completely and open it again.</p>
+<figure><img src="/images/blog/rotate-pdf-permanently/viewer-rotate-button-vs-saved-pdf-rotation.webp" alt="Diagram comparing two routes: the rotate button in a PDF viewer only turns the page on screen, nothing in the file changes, and after reopening the page is sideways again; the Rotate PDF tool writes the turn into the page as a setting such as /Rotate 90, you download the new file, and the page stays upright when reopened or shared" width="1200" height="499" loading="lazy" decoding="async"><figcaption>A viewer's rotate button changes your screen. A saved rotation changes the file.</figcaption></figure>
+
+<h2>Rotate PDF permanently, step by step</h2>
+<ol>
+<li><strong>Open <a href="/rotate-pdf">Rotate PDF</a> and choose your file.</strong> If the PDF has a password, the page asks for it. The file is read inside your browser and is not uploaded anywhere.</li>
+<li><strong>Find the pages that are the wrong way up.</strong> Every page appears as a thumbnail with its number underneath.</li>
+<li><strong>Turn each problem page.</strong> Use ↻ to turn a page right (clockwise) and ↺ to turn it left. Each press is a quarter turn, and the thumbnail turns straight away so you can see the result. An upside-down page needs two presses.</li>
+<li><strong>Use All left or All right if every page is wrong.</strong> This happens when a whole document was scanned with the paper fed in sideways.</li>
+<li><strong>Click Rotate PDF.</strong> If you haven't turned anything, the tool says "Rotate at least one page first."</li>
+<li><strong>Download the new file.</strong> It has the same name as your original with <em>-rotated</em> added at the end, for example <em>documents-rotated.pdf</em>. Use this copy from now on, not the original.</li>
+<li><strong>Check it.</strong> Click <em>Open preview</em>, or open the downloaded file in your usual PDF app, and look at every page.</li>
+</ol>
+<figure><img src="/images/blog/rotate-pdf-permanently/rotate-pdf-tool-turn-sideways-and-upside-down-pages.webp" alt="The Rotate PDF tool shown twice: first with the test file loaded, page 2 sideways and page 3 upside down; then after pressing rotate right once on page 2 and twice on page 3, with all three thumbnails upright and the Rotate PDF button ready in the side panel" width="1200" height="855" loading="lazy" decoding="async"><figcaption>Our test file in the tool, before and after turning pages 2 and 3.</figcaption></figure>
+${T("rotate-pdf", "Rotate PDF")}
+
+<h3>Which button to press</h3>
+<p>Look at the first line of text on the wrong page and work out which way it reads.</p>
+<ul>
+<li><strong>Text runs from bottom to top:</strong> press ↻ once.</li>
+<li><strong>Text runs from top to bottom:</strong> press ↺ once.</li>
+<li><strong>Text is upside down:</strong> press either button twice.</li>
+</ul>
+<p>Some pages are meant to be wide, such as a table printed across the paper. Turn those until the text reads normally from left to right, and leave the page landscape. Don't force it into portrait just to match the other pages.</p>
+
+<h2>What we found when we tested it</h2>
+<p>We made a three-page test PDF with obviously fake documents: a typed covering note, a "marksheet" saved as a scanned image lying sideways, and a "certificate" image stored upside down. The file was 196 KB and had three bookmarks. We turned page 2 right once and page 3 twice, saved, and then checked the result with a separate PDF library.</p>
+<ul>
+<li><strong>The rotation was saved.</strong> Page 2 now carried a rotation of 90 degrees and page 3 a rotation of 180 degrees. When we rendered the pages again, all three were upright.</li>
+<li><strong>No quality was lost.</strong> The two scanned images inside the new file were byte-for-byte the same as in the original. The tool changes the page's rotation setting and does not redraw anything.</li>
+<li><strong>Typed text stayed text.</strong> The covering note could still be selected and copied.</li>
+<li><strong>The file size barely changed.</strong> The rotated copy was 192 KB.</li>
+<li><strong>The password was not kept.</strong> We ran a password-protected copy of the same file. After we entered the password, the tool rotated it, and the downloaded file opened with no password at all.</li>
+<li><strong>The bookmarks were gone.</strong> The original had three bookmarks in the sidebar. The rotated copy had none.</li>
+</ul>
+<p>We also put the rotated file through two other tools on this site. After <a href="/compress-pdf">Compress PDF</a> (192 KB down to 169 KB on the Recommended setting) and after <a href="/merge-pdf">Merge PDF</a>, the turned pages were still the right way up. So it is safe to rotate first and compress or combine the file afterwards.</p>
+
+<h2>Fix the orientation before it becomes a PDF</h2>
+<p>If you are still making the PDF from phone photos, it is easier to fix sideways pictures at that stage.</p>
+<ul>
+<li>In <a href="/jpg-to-pdf">JPG to PDF</a> and <a href="/scan-to-pdf">Scan to PDF</a>, each photo has a ⟳ button that turns it a quarter turn before the PDF is built. Our guide to <a href="/blog/how-to-scan-documents-to-pdf-with-a-phone-no-app-no-scan-app-fees">scanning documents with a phone</a> covers the rest of that process.</li>
+<li>If the pages are also in the wrong order, or there is a blank back page to remove, use <a href="/organize-pdf">Organize PDF</a> instead of Rotate PDF. It has the same ↺ and ↻ buttons on each page, plus drag-to-reorder and delete, so you can fix everything in one pass.</li>
+</ul>
+
+<h2>Before you upload: a quick check</h2>
+<ol>
+<li>Close the rotated file and open it again from your Downloads folder. Every page should be upright without you doing anything.</li>
+<li>Make sure you are uploading the file that ends in <em>-rotated.pdf</em>. If you pick the original by mistake, the portal gets the sideways page.</li>
+<li>If the portal has a size limit, compress after rotating. The rotation survives compression.</li>
+<li>Only add a password back if someone asked for one. Many application portals cannot open password-protected PDFs, and our guide to the <a href="/blog/please-upload-a-valid-pdf-file-error">"Please upload a valid PDF file" error</a> explains that and the other common reasons for rejection. If you do need a password, add it last with <a href="/protect-pdf">Protect PDF</a>.</li>
+</ol>
+
+<h2>Problems and fixes</h2>
+<ul>
+<li><strong>The page looks right in your viewer but wrong everywhere else.</strong> You rotated the view, not the page. Run the file through Rotate PDF and use the new copy.</li>
+<li><strong>"Rotate at least one page first."</strong> You clicked Rotate PDF before turning any page. Press ↺ or ↻ on the pages that need it, then try again.</li>
+<li><strong>The page is only slightly tilted.</strong> Rotate PDF turns pages in quarter turns only, so it cannot straighten a photo taken at a small angle. Retake the photo with the phone held flat above the paper, or rescan.</li>
+<li><strong>The password disappeared.</strong> This is expected; the rotated copy is saved without one. Add it again with Protect PDF if you need it.</li>
+<li><strong>The sidebar bookmarks are missing.</strong> The rotated copy doesn't keep them. Bookmarks rarely matter for a form upload, but if you need them in a long report, rotate the pages in the program that made the PDF and export it again.</li>
+<li><strong>Half the pages are wrong.</strong> When a whole stack goes through a scanner one way, every page usually needs the same turn. Use All left or All right, then undo the turn on any page that was already correct by pressing the opposite button.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Does rotating a PDF reduce its quality?</h3>
+<p>No. In our test the images inside the file were identical before and after, because only the page's rotation setting changes.</p>
+<h3>Can I rotate just one page?</h3>
+<p>Yes. Press the button on that page's thumbnail only. Pages you don't touch are saved exactly as they were.</p>
+<h3>Can I do this on my phone?</h3>
+<p>Yes. The tool runs in the phone's browser, and each page has its own rotate buttons, so you don't need to drag anything.</p>
+<h3>Is my file uploaded to a server?</h3>
+<p>No. Rotate PDF works inside your browser, and the file stays on your device. The same is true for Organize PDF, Compress PDF and Merge PDF.</p>
+<h3>Will the portal or the person I send it to see the page the right way up?</h3>
+<p>The rotation is saved inside the file, so any PDF reader that follows the PDF standard shows the page upright. If you want to be sure, open the rotated file in a second app, such as your phone's file viewer, before you send it.</p>
+`,
+  },
+  {
     slug: "convert-pdf-to-editable-ppt", tool: "pdf-to-powerpoint", date: "2026-12-04",
     title: "Convert PDF to Editable PPT: What Changes and How to Fix It",
     description: "Convert PDF to editable PPT slides for free, and see what really becomes editable. Real test results for text, tables, charts and scans, plus how to fix each.",
