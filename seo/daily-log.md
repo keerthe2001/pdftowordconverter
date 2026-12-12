@@ -147,3 +147,30 @@ Still to request: /blog/watermark-id-proof-before-sharing, /blog/self-attest-doc
 /blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
 /blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
 /exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
+
+## 2026-12-12 (blocked: Search Console access still lost)
+
+Chrome was reachable this run, but Search Console still says "you don't have access to this
+property" when signed in as the owner's account, for both the URL-prefix property
+https://pdftowordconverter.in/ and the domain property pdftowordconverter.in. No performance,
+indexing, sitemap or 404-validation data could be read, and no indexing requests were sent.
+This run did not click "Verify your ownership". The last successful Search Console read was on
+2026-11-18. (This log has no entries between 2026-12-02 and today.)
+
+Live checks (from Chrome):
+- Both google-site-verification meta tags are still on the home page. robots.txt allows everything
+  and points to /sitemap-index.xml.
+- /sitemap-0.xml lists 69 URLs; all 69 return 200. An unknown URL returns a real 404.
+- Blog posts that were waiting for a live check all pass (200, correct title and canonical, in the
+  sitemap, every article image loads):
+  /blog/self-attest-documents-online (3/3), /blog/watermark-id-proof-before-sharing (4/4),
+  /blog/convert-pdf-to-editable-ppt (4/4), /blog/rotate-pdf-permanently (3/3).
+
+Changed: nothing on the site (no Search Console data to act on).
+
+Still to request: /blog/rotate-pdf-permanently, /blog/convert-pdf-to-editable-ppt,
+/blog/watermark-id-proof-before-sharing, /blog/self-attest-documents-online,
+/blog/copy-hindi-text-from-pdf, /blog/please-upload-a-valid-pdf-file-error,
+/blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
+/blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
+/exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
