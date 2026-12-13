@@ -4,6 +4,107 @@ const T = (slug, name) => `<div class="cta-box"><strong>Try it now:</strong> <a 
 
 export const POSTS = [
   {
+    slug: "crop-aadhaar-card-from-pdf", tool: "crop-pdf", date: "2026-12-13",
+    title: "Crop Aadhaar Card from PDF: Print or Share Only the Card",
+    description: "Crop Aadhaar card from PDF to print, share or upload just the card. Tested free steps, plus why a cropped PDF still holds the full letter and how to fix it.",
+    image: { src: "/images/blog/crop-aadhaar-card-from-pdf/crop-aadhaar-card-from-pdf-letter-to-card.webp", alt: "Diagram: a made-up A4 sample ID letter with a dashed box around the card front and back at the bottom of the page, and an arrow pointing to the two cropped card panels on their own", width: 1200, height: 630 },
+    body: `
+<p>When you download your e-Aadhaar, you get a full A4 page. Often you only need the card part of it: a small paper copy for your wallet, a picture to send to a landlord, or a photo ID image for an exam form. This guide shows how to crop Aadhaar card from PDF files with our free <a href="/crop-pdf">Crop PDF</a> tool, step by step.</p>
+<p>We also tested every step on a made-up sample file and report what came out. One result surprised us, and it matters if you plan to send the cropped file to anyone: a cropped PDF still carries the whole page inside it.</p>
+
+<h2>First, do you need to crop at all?</h2>
+<p>If all you want is a paper copy, you may not need any tool. Print the full page at normal size and cut the card out along the line with scissors. In a <a href="https://www.uidai.gov.in//images/news/Press_release_to_avoid_plastic_Aadhaar_smart_card_06022018.pdf" rel="noopener" target="_blank">February 2018 press release</a>, UIDAI said that the Aadhaar letter, its cutaway portion, and downloaded Aadhaar printed on ordinary paper are all perfectly valid.</p>
+<p>The same release warned people against paying shops to print Aadhaar on plastic or PVC sheets, saying the QR code often stops working after that kind of printing. If you want a plastic card, UIDAI has its own <a href="https://uidai.gov.in/en/1024-english-uk/faqs/aadhaar-online-services/order-aadhaar-pvc-card-online/12506-what-is-order-aadhaar-card-service.html" rel="noopener" target="_blank">Order Aadhaar PVC Card service</a>.</p>
+<p>Cropping is worth doing when you need the card on its own as a file:</p>
+<ul>
+<li>to share a copy of the card without the rest of the page,</li>
+<li>to upload an ID card image to an application form,</li>
+<li>to print just the card, for example on thicker paper, without trimming away a whole A4 sheet.</li>
+</ul>
+
+<h2>The test file we used</h2>
+<p>We did not use a real Aadhaar. We made an obviously fake "Sample Identity Letter" on an A4 page. The top part is a letter with a name, address, reference number, date and mobile number, all made up. The bottom part has a dashed cut line and two card-sized panels, a front and a back, with a placeholder photo and the number 0000 0000 0000. We locked the file with a password, as a downloaded e-Aadhaar is, and then ran it through the tools on this site in a normal browser.</p>
+
+<h2>How to crop Aadhaar card from PDF</h2>
+<ol>
+<li><strong>Open <a href="/crop-pdf">Crop PDF</a> and choose your file.</strong> If the PDF is locked, a box asks for the password. Type it exactly, including capital letters. It is used only on your device, and the file is not uploaded.</li>
+<li><strong>Look at the page preview.</strong> A blue box with four corner handles sits on the page. The tool first places it around everything printed on the page, so on an ID letter it covers nearly the whole sheet. Everything outside the box is shaded grey.</li>
+<li><strong>Drag the top-left handle</strong> to a point just above and to the left of the card front.</li>
+<li><strong>Drag the bottom-right handle</strong> to just below and to the right of the card back. If you only want the front, stop at the right-hand edge of the front instead. To shift the whole box without resizing it, drag from inside the box.</li>
+<li><strong>Check Apply to.</strong> It says All pages by default. If your PDF has more than one page, pick Current page only so the other pages are left alone.</li>
+<li><strong>Click Crop PDF</strong> and download the result. The new file has <em>-cropped</em> added to its name.</li>
+</ol>
+<figure><img src="/images/blog/crop-aadhaar-card-from-pdf/crop-pdf-tool-box-around-sample-id-card.webp" alt="The Crop PDF tool with a made-up sample ID letter loaded: the blue crop box has been dragged down to surround only the card front and back at the bottom of the page, and the letter above is shaded grey" width="1200" height="1270" loading="lazy" decoding="async"><figcaption>The crop box dragged around the two card panels. The shaded letter above will be hidden.</figcaption></figure>
+<p>Leave a thin white border around the card rather than cutting right on its edge. If the crop clips a corner, start again from the original file. Opening the cropped file in the tool shows only the cropped area, so you can't drag the box back out from there.</p>
+${T("crop-pdf", "Crop PDF")}
+
+<h2>What our test showed</h2>
+<ul>
+<li><strong>Nothing was blurred.</strong> Cropping changes which part of the page is shown. It doesn't turn the page into a picture, so the text on the card stayed sharp, selectable text.</li>
+<li><strong>The card kept its real size.</strong> Our cropped page measured 187 × 59 mm, which is exactly the area we drew the box around on the A4 page.</li>
+<li><strong>The password stayed.</strong> The cropped copy asked for the same password as the original when we opened it.</li>
+<li><strong>The file hardly shrank.</strong> It went from 52 KB to 48 KB. That was the first clue that the rest of the page had not gone anywhere.</li>
+</ul>
+
+<h2>The catch: a cropped PDF still holds the whole page</h2>
+<p>We ran the cropped file through a common text-extraction program (pdftotext). It printed the whole letter: the name, the full address, the reference number, the date and the mobile number, even though none of that was visible on screen. A file cropped to the front only still contained the back and the letter as well.</p>
+<p>This is how PDF cropping normally works, not a fault in one tool. The crop sets the visible area of the page, and the content outside it stays in the file. The Crop PDF page says so too: hidden areas are kept and can be brought back.</p>
+<figure><img src="/images/blog/crop-aadhaar-card-from-pdf/cropped-pdf-still-contains-hidden-letter-text.webp" alt="Side-by-side comparison of the same cropped sample PDF: a PDF reader shows only the two card panels, while a text-extraction program printed the letter's name, address, reference number, date and mobile number from outside the crop box" width="1200" height="529" loading="lazy" decoding="async"><figcaption>Same file, two views. The highlighted lines came from the hidden part of the page.</figcaption></figure>
+<p>For printing on your own printer, this doesn't matter. Only the visible part prints. It matters when the file leaves your hands, because the person who gets it receives the full letter too.</p>
+
+<h2>To share only the card, make it a JPG</h2>
+<p>A JPG is a picture of what is visible, so the hidden part can't come along. In our test this was the cleanest way to send just the card.</p>
+<ol>
+<li>Open <a href="/pdf-to-jpg">PDF to JPG</a> and choose the cropped PDF. Enter the password again when asked.</li>
+<li>Set Quality to <strong>Print (300 DPI)</strong> and keep the format as JPG.</li>
+<li>Click <strong>Convert to images</strong> and download the picture.</li>
+</ol>
+<p>Our result was a 2210 × 701 pixel JPG of 195 KB, showing the two card panels and nothing else. It had no password, and there was no letter text hidden in it. At Normal (150 DPI) the same crop came out at about 71 KB, which is plenty for a phone screen.</p>
+<p>If the person insists on a PDF, put the JPG through <a href="/jpg-to-pdf">JPG to PDF</a>. When we checked that PDF, it had no extractable text at all, because it is just the picture. Pick A4 as the page size rather than Same as image. Our JPG was marked as 96 DPI inside the file, so Same as image produced a page about 58 cm wide. That looks fine on screen but prints at the wrong size.</p>
+<p>Before you send an ID copy to a landlord, employer or agent, think about what they actually need. If they accept a masked copy, hide the first eight digits as described in our guide to <a href="/blog/how-to-redact-confidential-info-in-a-pdf-before-sharing">redacting a PDF before sharing</a>. You can also mark the copy with its purpose and the date, as shown in our guide to <a href="/blog/watermark-id-proof-before-sharing">watermarking an ID proof</a>.</p>
+
+<h2>Uploading it as a photo ID on an exam form</h2>
+<p>Some application forms ask for a scanned photo ID card. Our <a href="/exam-form-ready/upsc">Exam Form Ready page for UPSC</a> has a Photo ID card slot set to 1000 × 630 pixels and 20–200 KB. The exam's own notice is the final word, so check yours before you upload.</p>
+<ol>
+<li>Crop the <strong>front only</strong>, then convert it to a JPG at 300 DPI as above.</li>
+<li>Open Exam Form Ready, go to the Photo ID card slot and click Choose image.</li>
+<li><strong>Untick "Clean background &amp; auto-trim (recommended)".</strong> That option is designed for signatures and thumb impressions on white paper.</li>
+<li>Check that all the ticks are green, then download <em>photo_id.jpg</em>.</li>
+</ol>
+<p>Step 3 is easy to miss, and our test shows why it matters. With the option left on, the output met the size rules (73 KB, 1000 × 630) but the photo and the coloured card background were washed out to near white. With it off, the file was 112.5 KB and looked exactly like the card in the PDF.</p>
+<figure><img src="/images/blog/crop-aadhaar-card-from-pdf/exam-form-ready-photo-id-clean-background-on-vs-off.webp" alt="Two outputs from the Exam Form Ready UPSC Photo ID card slot made from the same cropped sample card: with Clean background on, the photo and card colour are washed out; with it off, the card looks like the original" width="1200" height="594" loading="lazy" decoding="async"><figcaption>Same card, same slot. Left: the default setting. Right: with Clean background unticked.</figcaption></figure>
+
+<h2>Printing the card at the right size</h2>
+<ul>
+<li><strong>Print from the cropped PDF, not the JPG.</strong> The PDF keeps the card's real measurements, and the JPG doesn't carry a reliable size.</li>
+<li><strong>Set the scale to Actual size or 100%.</strong> If the print box says Fit to page or Shrink to fit, the small cropped page can be stretched to fill the paper and the card comes out far too big.</li>
+<li><strong>Do a test print on plain paper</strong> and hold it against a card you already have before you use good paper.</li>
+</ul>
+
+<h2>Problems and fixes</h2>
+<ul>
+<li><strong>The password is rejected.</strong> PDF passwords are case-sensitive, so check Caps Lock and whether your phone capitalised the first letter. The tool can't guess or bypass a password. Our guide to <a href="/blog/remove-a-password-from-your-own-pdf-free-private-no-sign-up">removing a password from your own PDF</a> covers the usual mistakes.</li>
+<li><strong>The crop cut off part of the card.</strong> Go back to the original download and crop again with a slightly bigger box.</li>
+<li><strong>The JPG looks soft when zoomed in.</strong> You probably used Screen (96 DPI) or Normal (150 DPI). Convert again at Print (300 DPI).</li>
+<li><strong>The upload form says the file is too large.</strong> Use Exam Form Ready with your form's limits (the Custom size tab takes any pixel and KB values), or convert at 150 DPI.</li>
+<li><strong>Only one side is needed, but you cropped both.</strong> Crop again from the original with the box around one side. Do it twice if you want the front and back as separate files.</li>
+<li><strong>Someone else's PDF reader shows more than you expected.</strong> You probably sent the cropped PDF rather than the JPG. Send the JPG instead.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Is a printout of just the card part valid?</h3>
+<p>UIDAI's 2018 press release says the cutaway portion of the Aadhaar letter and downloaded Aadhaar printed on ordinary paper are perfectly valid. If a particular office asks for a full page or a specific format, give them what they ask for.</p>
+<h3>Is my Aadhaar uploaded to your server?</h3>
+<p>No. Crop PDF, PDF to JPG, JPG to PDF and Exam Form Ready all run inside your browser. The file and the password stay on your device.</p>
+<h3>Can I get the front and back as separate files?</h3>
+<p>Yes. Crop the original twice, once with the box around the front and once around the back. Each crop gives you a separate file.</p>
+<h3>Does this work for other ID downloads?</h3>
+<p>Yes. The steps work for any PDF where the card or document you need takes up only part of a bigger page. The same catch applies too: the cropped PDF keeps the hidden part, and a JPG doesn't.</p>
+<h3>Will cropping remove the password from my e-Aadhaar?</h3>
+<p>No. In our test the cropped PDF kept the original password. A JPG made from it has no password. To unlock the PDF itself, use <a href="/unlock-pdf">Unlock PDF</a> with the password you already know.</p>
+`,
+  },
+  {
     slug: "rotate-pdf-permanently", tool: "rotate-pdf", date: "2026-12-10",
     title: "Rotate PDF Permanently: Stop Pages Turning Back",
     description: "Rotate PDF permanently so a sideways scan stays upright after you save, reopen or upload it. Free steps, a real test, and what the rotated copy leaves out.",
