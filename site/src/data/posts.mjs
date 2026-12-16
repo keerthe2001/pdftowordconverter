@@ -4,6 +4,103 @@ const T = (slug, name) => `<div class="cta-box"><strong>Try it now:</strong> <a 
 
 export const POSTS = [
   {
+    slug: "excel-to-pdf-fit-to-page", tool: "excel-to-pdf", date: "2026-12-16",
+    title: "Excel to PDF Fit to Page: Keep All Columns Together",
+    description: "Excel to PDF fit to page settings that stop columns spilling onto extra pages. Tested steps, real page counts, and fixes for tiny text and stray blank pages.",
+    image: { src: "/images/blog/excel-to-pdf-fit-to-page/excel-to-pdf-fit-to-page-six-pages-vs-two-pages.webp", alt: "The same made-up 18-column school fee register converted to PDF twice: with default page setup it becomes 6 portrait pages with names on pages 1 and 2 and balances on pages 5 and 6; with Width 1 page and Landscape it becomes 2 landscape pages with every column beside the name", width: 1200, height: 630 },
+    body: `
+<p>You convert a spreadsheet to PDF and the result is a mess. The first page has names and roll numbers, the totals turn up three pages later, and nobody reading the printout can tell which balance belongs to whom. If you want an Excel to PDF fit to page result, with every column on the same page as its row, the fix is mostly one setting saved inside your spreadsheet, not the converter.</p>
+<p>This guide shows which settings to change, in what order, and what each one actually did when we ran a test sheet through the same conversion our free <a href="/excel-to-pdf">Excel to PDF</a> tool uses. It also covers the three problems that catch people out: text that comes out tiny, an extra page you didn't expect, and columns that vanish.</p>
+
+<h2>Why columns end up on separate pages</h2>
+<p>A spreadsheet has no pages. When it becomes a PDF, the program cuts it into page-sized pieces using the page setup stored in the file: paper size, orientation, margins and scaling. If the sheet is wider than the paper, the extra columns go onto a new page.</p>
+<p>The order those pages come out in is what makes it confusing. The conversion fills pages downwards first, then moves across. In our test sheet (18 columns, 60 rows, A4 portrait, no changes) that gave six pages:</p>
+<ul>
+<li>Pages 1 and 2: Roll No to Tuition Q1, rows 1 to 44 and then 45 to 60.</li>
+<li>Pages 3 and 4: Tuition Q2 to Total due, with no names on them at all.</li>
+<li>Pages 5 and 6: Paid, Balance and Receipt no, again with no names.</li>
+</ul>
+<p>Our Excel to PDF converter has no scaling buttons of its own. It reads the page setup saved in your file and follows it, so the fix happens in Excel before you convert.</p>
+
+<h2>Excel to PDF fit to page: the settings to change</h2>
+<p>These steps are for Excel on a Windows or Mac computer. The names match Microsoft's own guide to <a href="https://support.microsoft.com/en-us/Excel/scale-a-worksheet" rel="noopener" target="_blank">scaling a worksheet</a>.</p>
+<ol>
+<li><strong>Open the sheet and go to the Page Layout tab.</strong> If your workbook has several sheets, do the steps below on each one you want in the PDF. The settings belong to the sheet, not the whole file.</li>
+<li><strong>Set Orientation to Landscape</strong> if the sheet is wider than a portrait page. Landscape gives you a wider page before any shrinking starts.</li>
+<li><strong>In the Scale to Fit group, set Width to 1 page.</strong> This fits all the columns across one page.</li>
+<li><strong>Leave Height on Automatic.</strong> Rows can then run onto as many pages as they need, at a size you can read. Setting Height to 1 page as well squeezes the whole sheet onto one page, which only works for short sheets.</li>
+<li><strong>Repeat the header row.</strong> Click Print Titles, and in <em>Rows to repeat at top</em> enter <code>$1:$1</code> (or whichever row holds your headings). Microsoft's page on <a href="https://support.microsoft.com/en-us/excel/print-rows-with-column-headers-on-top-of-every-page" rel="noopener" target="_blank">printing column headers on every page</a> has the full steps. Without this, page 2 onwards is just numbers.</li>
+<li><strong>Glance at the Scale box</strong> in the same group. It shows how far Excel had to shrink the sheet. If it reads something very low, see the problems section below before you go further.</li>
+<li><strong>Save the file.</strong> The converter only sees what is saved. If you change the settings but upload the old copy, nothing changes.</li>
+</ol>
+
+<h2>Convert it with Excel to PDF</h2>
+<ol>
+<li>Open <a href="/excel-to-pdf">Excel to PDF</a> and click <em>Select Excel file</em>. It takes .xlsx, .xls, .ods and .csv files up to 20 MB.</li>
+<li>Click <em>Convert to PDF</em>. The file is sent to our conversion server, which runs LibreOffice. If the server has been idle, you may see "Starting the converter…" for 30 to 60 seconds first.</li>
+<li>When you see <em>Your file is ready</em>, click <em>Download PDF</em>. The PDF has the same name as your spreadsheet. <em>Open preview</em> shows it in a new tab so you can check the pages before you send it.</li>
+</ol>
+<figure><img src="/images/blog/excel-to-pdf-fit-to-page/excel-to-pdf-tool-with-sample-fee-register-selected.webp" alt="The Excel to PDF tool on pdftowordconverter.in with a sample file named fee-register-sample.xlsx (9.7 KB) selected and the Convert to PDF button ready in the side panel" width="1200" height="560" loading="lazy" decoding="async"><figcaption>Our sample workbook loaded in Excel to PDF, ready to convert.</figcaption></figure>
+<p>Every visible sheet in the workbook goes into the same PDF, one after another. Your file is deleted from the server as soon as the conversion finishes.</p>
+${T("excel-to-pdf", "Excel to PDF")}
+
+<h2>What each setting did in our test</h2>
+<p>We built a made-up school fee register in Excel format: 18 columns (roll number, name, class, fee heads, totals, receipt number) and 60 rows, with 11 pt text on A4 paper. We saved a separate copy for each page setup below and converted every copy with the same LibreOffice command our server uses, on our own test machine (exact sizes can differ slightly between LibreOffice versions). Then we counted the pages and measured the text size inside each PDF.</p>
+<table>
+<thead><tr><th>Page setup saved in the file</th><th>Pages</th><th>Text size in PDF</th><th>What we saw</th></tr></thead>
+<tbody>
+<tr><td>No changes (portrait)</td><td>6</td><td>11 pt</td><td>Columns split into three groups; only pages 1 and 2 have names</td></tr>
+<tr><td>Landscape only</td><td>6</td><td>11 pt</td><td>Split after the Transport column; page 3 held just 2 rows</td></tr>
+<tr><td>Landscape, scale set to 75%</td><td>4</td><td>8.2 pt</td><td>Paid, Balance and Receipt no still on their own pages</td></tr>
+<tr><td>Width 1 page, Height Automatic, portrait</td><td>1</td><td>4.7 pt</td><td>Everything fits, but you have to zoom in to read it</td></tr>
+<tr><td>Width 1 page, Height Automatic, landscape</td><td>2</td><td>7.1 pt</td><td>All 18 columns on each page, rows 1–44 then 45–60</td></tr>
+<tr><td>Same, plus Rows to repeat at top</td><td>2</td><td>7.1 pt</td><td>Header row printed on both pages</td></tr>
+<tr><td>Width 1 × Height 1, with 200 rows</td><td>1</td><td>2.5 pt</td><td>One page, but far too small to print</td></tr>
+<tr><td>The same data saved as .csv</td><td>4</td><td>10 pt</td><td>A CSV file can't store page setup, so columns split</td></tr>
+</tbody>
+</table>
+<p>Two things stand out. Landscape on its own didn't reduce the page count at all, and guessing a percentage got close but still left three columns stranded. Setting Width to 1 page was the only option that kept every column beside its name. A 200-row copy with the same setting simply ran to 5 pages, still at 7.1 pt. That is why we suggest it over a fixed percentage: if you add columns later, the scale adjusts by itself.</p>
+<figure><img src="/images/blog/excel-to-pdf-fit-to-page/excel-to-pdf-text-size-by-scaling-setting.webp" alt="Four close-ups of the same top-left corner of the converted PDF at the same zoom: no scaling at 11 pt, Width 1 page landscape at 7.1 pt, Width 1 page portrait at 4.7 pt, and 200 rows forced onto one page at 2.5 pt" width="1200" height="752" loading="lazy" decoding="async"><figcaption>The same patch of page at the same zoom. Landscape plus Width 1 page kept the text readable.</figcaption></figure>
+<p>A rough rule from these results: if the sheet already fits across a portrait page, leave it. If it doesn't, use landscape with Width 1 page. If even that leaves the text uncomfortably small, the sheet has more columns than one page can hold, and it is better to leave some out (see hidden columns and print areas below) than to shrink everything.</p>
+
+<h2>Problems and how to fix them</h2>
+<h3>The text is tiny even though the sheet isn't that wide</h3>
+<p>Something far to the right is part of the sheet's used range. In our test, typing a single "x" in cell AH3 made the PDF treat columns A to AH as the table. The text shrank from 7.1 pt to 4.2 pt, and the real data was squeezed into the left side of the page. A cell holding only a space, or just a yellow fill with no text, did exactly the same.</p>
+<figure><img src="/images/blog/excel-to-pdf-fit-to-page/excel-stray-cell-shrinks-pdf-when-fit-to-page.webp" alt="Two landscape PDF pages from the same sheet set to Width 1 page: on the left the table runs across the page at 7.1 pt; on the right one extra x in cell AH3 shrinks the table to 4.2 pt and pushes it to the left of the page" width="1200" height="597" loading="lazy" decoding="async"><figcaption>One stray cell in column AH was enough to shrink the whole table.</figcaption></figure>
+<p>To find it, press Ctrl+End in Excel. The cursor jumps to the last cell Excel thinks is in use. If that is past your data, select the empty columns between your table and that cell, right-click and choose Delete, do the same for empty rows below, and save. Without any scaling, the same stray cell added a seventh page with nothing on it but the "x".</p>
+
+<h3>The PDF has an extra page with notes or rough work</h3>
+<p>All visible sheets are converted. When we added a second sheet with two lines of notes, the PDF grew from 2 pages to 3. When we hid that sheet (right-click the sheet tab, then Hide), it was left out. You can also delete the page afterwards with <a href="/remove-pages">Remove Pages</a>.</p>
+
+<h3>Some columns are missing</h3>
+<p>Check two things. A print area limits the PDF to the cells inside it: in our test, a print area of A1:E61 produced a PDF with only the first five columns. Go to Page Layout, then Print Area, then Clear Print Area if you didn't mean to set one. Hidden columns are also left out. That is useful on purpose: hiding nine fee columns let the remaining nine fit in portrait at 9 pt.</p>
+
+<h3>Manual page breaks are ignored</h3>
+<p>This is expected. Microsoft's scaling guide notes that Excel ignores manual page breaks when you use the Fit to option. Choose one approach: either fit to width, or set your own breaks with scaling at 100%.</p>
+
+<h3>You started from a CSV file</h3>
+<p>A CSV holds only the values, with no column widths, fonts or page setup. Open it in Excel, adjust the columns, apply the settings above, and use <em>Save As</em> to save it as an Excel workbook (.xlsx). Convert that copy.</p>
+
+<h3>Nothing changed after you fixed the settings</h3>
+<p>Usually the file wasn't saved, or you picked the older copy from your Downloads folder. Save, close the file, and select it again.</p>
+
+<h2>After converting</h2>
+<p>If the PDF has to go into an email or a portal with a size limit, run it through <a href="/compress-pdf">Compress PDF</a>. To send it together with other documents as one file, use <a href="/merge-pdf">Merge PDF</a>. If you have the opposite problem, a table stuck inside a PDF that you need to edit, <a href="/pdf-to-excel">PDF to Excel</a> pulls it back into a spreadsheet; our guide to <a href="/blog/convert-bank-statement-pdf-to-excel">converting a bank statement PDF to Excel</a> shows how to check the result. For documents rather than sheets, see our notes on <a href="/blog/best-page-size-and-margin-settings-for-pdf-export">page size and margin settings for PDF export</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I choose fit to page on the website instead of in Excel?</h3>
+<p>No. Excel to PDF has no scaling options. It follows the page setup saved in each sheet, so set Width to 1 page in Excel, save, and then convert.</p>
+<h3>Should I use Fit Sheet on One Page?</h3>
+<p>Only for short sheets. It shrinks both width and height to a single page. In our test, 200 rows on one page came out at 2.5 pt, which is too small to read on paper. Width 1 page with Height on Automatic is safer.</p>
+<h3>Will the PDF show my formulas?</h3>
+<p>No. The PDF shows what the cells display, such as totals and balances, not the formulas behind them. That is one reason to send a fee list or invoice as a PDF.</p>
+<h3>Does it convert every sheet in the workbook?</h3>
+<p>Every visible sheet, into one PDF. Hidden sheets are skipped. If you only want one sheet, hide the others or copy that sheet into a new workbook.</p>
+<h3>Is my spreadsheet kept on your server?</h3>
+<p>No. Office conversions run on our server because they need LibreOffice, and the file is deleted as soon as the PDF is made.</p>
+`,
+  },
+  {
     slug: "crop-aadhaar-card-from-pdf", tool: "crop-pdf", date: "2026-12-13",
     title: "Crop Aadhaar Card from PDF: Print or Share Only the Card",
     description: "Crop Aadhaar card from PDF to print, share or upload just the card. Tested free steps, plus why a cropped PDF still holds the full letter and how to fix it.",
