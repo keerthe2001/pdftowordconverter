@@ -4,6 +4,87 @@ const T = (slug, name) => `<div class="cta-box"><strong>Try it now:</strong> <a 
 
 export const POSTS = [
   {
+    slug: "photo-with-name-and-date-for-exam-form", tool: "jpg-to-pdf", date: "2026-12-19",
+    title: "Photo with Name and Date for Exam Forms: Do It Right",
+    description: "Make a photo with name and date printed at the bottom for Kerala PSC, TNPSC and other forms: which date to use, exact steps, tested sizes and common rejections.",
+    image: { src: "/images/blog/photo-with-name-and-date-for-exam-form/photo-with-name-and-date-before-after.webp", alt: "A made-up illustrated passport photo turned into a 150 by 200 pixel upload with a white strip at the bottom reading ANJALI MENON and 02.12.2026, checked at 9.9 KB JPG", width: 1200, height: 630 },
+    body: `
+<p>Some recruitment portals don't just want a passport photo. They want a photo with name and date printed at the bottom: your name on one line, the date the photo was taken on the next. Kerala PSC asks for it in its notifications and says a photo without those details can keep you out of the exam hall. TNPSC forms ask for it too.</p>
+<p>A photo studio will add the strip if you ask, but plenty of people only find out about the rule halfway through the form, with a phone photo in hand. This guide shows how to add the name and date yourself with our free <a href="/exam-form-ready">Exam Form Ready</a> tool, what we got when we ran a sample photo through it, and the small mistakes that get photos rejected.</p>
+
+<h2>Which forms ask for a photo with name and date</h2>
+<p>Rules change between notifications, so treat this as a starting point and read the notification for the post you are applying to.</p>
+<ul>
+<li><strong>Kerala PSC (One Time Registration).</strong> The <a href="https://www.keralapsc.gov.in/sites/default/files/2026-09/dept-divisional-accountant-sep-2026.pdf" rel="noopener">September 2026 notification</a> says the name of the candidate and the date of taking the photograph should be printed at the bottom. The photo must be 150 pixels wide and 200 pixels high, JPG, and not more than 30 KB. Kerala PSC's <a href="https://keralapsc.gov.in/sites/default/files/inline-files/general_instructions_to_candidates_english_.pdf" rel="noopener">general instructions to candidates</a> say that if the scanned photo does not bear the name and the date of photograph, the candidate will not be admitted to the examination.</li>
+<li><strong>TNPSC.</strong> Our <a href="/exam-form-ready/tnpsc">TNPSC photo preset</a> follows TNPSC's Group I notification and turns the name and date strip on by default.</li>
+<li><strong>UPSC.</strong> Older guides online say UPSC needs a name and date on the photo. The current <a href="https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf" rel="noopener">photo and signature instructions on upsconline</a> don't mention it. They ask for a recent colour JPG of 20 to 200 KB named "photo", a plain white background and a face covering at least 75% of the picture, plus a live photo taken while you fill in the form. Follow the instructions current on the portal when you apply.</li>
+</ul>
+<p>If your notification says nothing about a name or date, upload a plain photo. A strip adds nothing there, and it takes space away from your face.</p>
+
+<h2>What the strip should say</h2>
+<p>Two lines, printed, not handwritten:</p>
+<ol>
+<li><strong>Your name</strong>, spelled the way it appears in your application. The admission ticket will show this photo, so it should match the name the invigilator sees on the same page.</li>
+<li><strong>The date the photo was taken.</strong> Not today's date, not your date of birth, and not the date you fill in the form. If a studio took the photo on 2 December, the strip says 02.12.2026 even if you upload it two weeks later.</li>
+</ol>
+<p>The date matters because some portals limit the age of the photo. Kerala PSC says candidates creating a new profile from 1 January 2026 should upload a photograph taken within six months, and that a photo uploaded correctly stays valid for 10 years from the date of upload. A strip showing an old date on a new profile is an easy reason for rejection.</p>
+
+<h2>Add name and date with Exam Form Ready, step by step</h2>
+<p>Everything below happens in your browser. The photo is not uploaded to our server.</p>
+<ol>
+<li>Open <a href="/exam-form-ready">Exam Form Ready</a>. If your exam has its own tab (TNPSC, for example), pick it and skip to step 5. Otherwise choose <strong>Custom size</strong>.</li>
+<li>Set <strong>Type</strong> to <strong>Photo (crop to size)</strong>.</li>
+<li>Type the width, height and KB range from your notification. For Kerala PSC that is 150 and 200 pixels and a maximum of 30 KB. Kerala gives no minimum, so a low value such as 5 KB works.</li>
+<li>Press Tab or click an empty part of the page after the last box. The card below refreshes when you leave a box, so do this before choosing the photo or you may have to choose it again.</li>
+<li>Click <strong>Choose image</strong> and pick your photo. Drag the box so your face sits in the upper middle, and use the Zoom slider only if the photo has a lot of empty space around you.</li>
+<li>Tick <strong>Add name &amp; date of photo at the bottom</strong>. It is off by default in Custom size.</li>
+<li>Type your name in the first box. It is printed in capitals whatever case you type.</li>
+<li>Replace the date in the second box. It is filled in with today's date in DD.MM.YYYY format. Change it to the day the photo was taken.</li>
+<li>Check the green ticks for size, pixels and format, then click <strong>Download</strong>.</li>
+</ol>
+<figure><img src="/images/blog/photo-with-name-and-date-for-exam-form/exam-form-ready-custom-size-name-and-date-settings.webp" alt="Exam Form Ready in Custom size mode set to Photo, 150 by 200 pixels and 5 to 30 KB, with Add name and date ticked, the name Anjali Menon and date 02.12.2026 typed in, and a result showing 9.9 KB, 150 by 200 pixels, JPG format and a Download button" width="1200" height="811" loading="lazy" decoding="async"><figcaption>Custom size set to the Kerala PSC numbers, with the name and date boxes filled in. The result passes all checks at 9.9 KB.</figcaption></figure>
+<p>In Custom size the file downloads as image.jpg. Rename it if your portal wants a particular file name. If a form wants the photo inside a PDF rather than as a JPG, put the finished file through <a href="/jpg-to-pdf">JPG to PDF</a>, so the strip is already part of the picture.</p>
+${T("exam-form-ready", "Exam Form Ready")}
+
+<h2>What we got when we tested it</h2>
+<p>We used a made-up illustrated portrait, 700 by 900 pixels, with a light grey background, and the Kerala PSC numbers above. The result was a 150 by 200 pixel JPG of 9.9 KB, well inside the 30 KB limit. With a 36-character name the file was 10.6 KB.</p>
+<p>Three things from the test are worth knowing before you upload:</p>
+<ul>
+<li><strong>The strip covers the bottom of the photo. It doesn't shrink it.</strong> The white strip takes the bottom 16% of the picture, which is 32 of the 200 pixels at Kerala's size. Anything in that band, usually your shoulders, is hidden behind it. A tight close-up loses the chin.</li>
+<li><strong>Long names are cut.</strong> The tool prints up to 28 characters, spaces included, and squeezes the letters to fit the width. Our 36-character test name came out as "VENKATASUBRAMANIAN RAMAKRISH". If your full name is longer, use the short form you used in the application, with initials.</li>
+<li><strong>The text is small.</strong> At 150 by 200 pixels the name is set at a font size of about 12 pixels, in bold black on white. A long name is squeezed narrower than that, so a short form stays easier to read.</li>
+</ul>
+<figure><img src="/images/blog/photo-with-name-and-date-for-exam-form/name-and-date-strip-good-vs-chin-covered-vs-long-name.webp" alt="Three 150 by 200 pixel results of the same made-up portrait: a correct one with head and shoulders above the strip, a close-up where the white strip hides the chin, and one where a long name is cut after 28 characters" width="1200" height="641" loading="lazy" decoding="async"><figcaption>Left: correct framing. Middle: cropped too close, so the strip covers the chin. Right: a long name cut off at 28 characters.</figcaption></figure>
+
+<h2>If your photo already has a name and date</h2>
+<p>Studios often print the strip on the photo itself. In that case leave <strong>Add name &amp; date</strong> unticked, or you get two strips. Then check the preview: the studio's strip must still be fully inside the crop box. A standard 3.5 × 4.5 cm print is a little wider than Kerala's 150 by 200 shape, so at zoom 1 the box takes the full height and trims the sides, and the printed strip stays in. If you zoom in, the box gets shorter and the strip can drop out of the frame.</p>
+<p>If you scanned the print, crop the scan to the edge of the photo first, for example in your phone's photo editor. Otherwise the white scanner border takes up part of the frame and your face ends up smaller than the rules ask.</p>
+
+<h2>Mistakes that get the photo rejected</h2>
+<ul>
+<li><strong>Today's date instead of the photo date.</strong> The tool fills in today's date to save typing, and it is easy to leave it unchanged.</li>
+<li><strong>Handwritten name and date.</strong> Kerala PSC's notification says printed. Writing on the photo with a pen before scanning looks untidy and can smudge.</li>
+<li><strong>Chin or face behind the strip.</strong> Leave about a sixth of the frame below your chin before adding the strip.</li>
+<li><strong>An old photo on a new profile.</strong> If the rule is "taken within six months", the date on the strip shows exactly when it was taken.</li>
+<li><strong>Wrong size or format.</strong> A PNG or a 45 KB file is usually refused by the upload box before anyone looks at the face. Our guide to the <a href="/blog/please-upload-a-valid-pdf-file-error">"please upload a valid file" error</a> explains how portals check size and type.</li>
+<li><strong>Adding a strip where it isn't asked for.</strong> For UPSC the face has to cover at least 75% of the photo, and a strip makes that harder.</li>
+</ul>
+<p>If the same form also asks for self-attested certificates, see <a href="/blog/self-attest-documents-online">how to self-attest documents for online forms</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which date goes on the photo?</h3>
+<p>The date the photograph was taken. Kerala PSC calls it the date of taking photograph. It is not your date of birth or the date you submit the form.</p>
+<h3>Can I write the name and date by hand?</h3>
+<p>Kerala PSC's notification says the details should be printed at the bottom. Printed text added with a tool or by the studio is the safe choice.</p>
+<h3>Does UPSC need name and date on the photo?</h3>
+<p>The current upsconline photo instructions don't ask for it. They ask for a recent colour photo with a plain white background and the face covering at least 75%. Check the instructions on the portal when you apply, because they can change.</p>
+<h3>What date format should I use?</h3>
+<p>Kerala PSC's notification doesn't fix a format. The tool suggests DD.MM.YYYY, such as 02.12.2026, which is the usual Indian format and is clear on a small photo.</p>
+<h3>Is my photo uploaded anywhere?</h3>
+<p>No. Exam Form Ready crops, adds the strip and resizes the photo in your browser. Nothing is sent to our server.</p>
+`,
+  },
+  {
     slug: "excel-to-pdf-fit-to-page", tool: "excel-to-pdf", date: "2026-12-16",
     title: "Excel to PDF Fit to Page: Keep All Columns Together",
     description: "Excel to PDF fit to page settings that stop columns spilling onto extra pages. Tested steps, real page counts, and fixes for tiny text and stray blank pages.",
