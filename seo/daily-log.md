@@ -225,3 +225,27 @@ Still to request: /blog/excel-to-pdf-fit-to-page, /blog/crop-aadhaar-card-from-p
 /blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
 /blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
 /exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
+
+## 2026-12-20 (blocked: Search Console access still lost, then Chrome disconnected)
+
+Chrome was reachable at the start of the run. Opening the Sitemaps page of the URL-prefix property
+https://pdftowordconverter.in/ redirected to Search Console's "not-verified" page, so access is still
+lost for the owner's account. Chrome then stopped responding and stayed disconnected after two
+retries (about 2 minutes), so the domain property, the site-wide live checks and the tab clean-up
+could not be done. No performance, indexing, sitemap or 404-validation data could be read, and no
+indexing requests were sent. The last successful Search Console read was on 2026-11-18 (access
+lost for about 4.5 weeks).
+
+Live checks (from Chrome, before it disconnected):
+- New post /blog/photo-with-name-and-date-for-exam-form passes: 200, correct title and canonical,
+  in /sitemap-0.xml, 3/3 article images load.
+
+Changed: nothing on the site (no Search Console data to act on).
+
+Still to request: /blog/photo-with-name-and-date-for-exam-form, /blog/excel-to-pdf-fit-to-page,
+/blog/crop-aadhaar-card-from-pdf, /blog/rotate-pdf-permanently, /blog/convert-pdf-to-editable-ppt,
+/blog/watermark-id-proof-before-sharing, /blog/self-attest-documents-online,
+/blog/copy-hindi-text-from-pdf, /blog/please-upload-a-valid-pdf-file-error,
+/blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
+/blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
+/exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
