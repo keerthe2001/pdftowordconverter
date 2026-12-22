@@ -4,6 +4,105 @@ const T = (slug, name) => `<div class="cta-box"><strong>Try it now:</strong> <a 
 
 export const POSTS = [
   {
+    slug: "increase-photo-size-in-kb", tool: "jpg-to-pdf", date: "2026-12-22",
+    title: "Increase Photo Size in KB for Exam and Job Forms",
+    description: "Form says your photo or signature is below the minimum KB? Increase photo size in KB without blurring it: tested steps for SSC 10–20 KB and RRB 30–49 KB.",
+    image: { src: "/images/blog/increase-photo-size-in-kb/signature-8kb-padded-to-10kb-same-pixels.webp", alt: "A made-up signature saved at 360 by 120 pixels for SSC: before at 8.0 KB, marked below the 10 KB minimum, and after at 10.3 KB with padding added inside the JPG and identical pixels", width: 1200, height: 630 },
+    body: `
+<p>Most upload problems are about files that are too big. This one is the opposite: you resize your signature to the exact pixels the form asks for, and the portal says the file is below the minimum. SSC wants a signature of 10 to 20 KB, railway recruitment boards want 30 to 49 KB, and a clean signature on white paper often comes out at 4 or 5 KB. This guide explains how to increase photo size in KB without changing what the picture looks like, with the numbers we got when we tested it on a made-up signature.</p>
+<p>The same steps work for a passport photo, a thumb impression or a handwritten declaration. Signatures are just where the problem shows up most.</p>
+
+<h2>Why a correct image can be too small</h2>
+<p>A JPG's size depends on how much detail is in the picture, not only on its width and height. A photo of a face has skin texture, hair and shadows, so it needs a lot of data. A signature is mostly plain white paper with a few thin lines of ink. JPG compression stores plain areas almost for free, so the file stays tiny even at a high quality setting.</p>
+<p>To see how small, we took a phone-style photo of a made-up signature (1600 × 900 pixels, ink on slightly grey paper) and shrank the whole photo to SSC's 360 × 120 pixels in a basic way, keeping the paper around it. Saved as a JPG it came to:</p>
+<ul>
+<li>3.4 KB at quality 75</li>
+<li>4.6 KB at quality 90</li>
+<li>6.1 KB at quality 95</li>
+<li>12.1 KB at quality 100</li>
+</ul>
+<p>Only the very top setting got this sample over SSC's 10 KB minimum, and a lot of photo editors, including the ones built into phones, don't show a quality setting at all. At the railway size of 420 × 180 pixels, quality 100 gave 24.2 KB, still short of the 30 KB minimum. That matches what many applicants run into: the scan looks fine, the pixels are right, and the size is still rejected.</p>
+
+<h2>What adds kilobytes, and what to avoid</h2>
+<p>There are three honest ways to make the file bigger. Use them in this order.</p>
+<ol>
+<li><strong>Crop close to the subject.</strong> When the signature fills the frame instead of floating in a sea of paper, there is more ink detail in the same number of pixels, so the file grows. It also makes the signature easier to read, which is the point of the rule. In our test, the tool's version with cropping and cleaning came to 14.1 KB, against 8.0 KB for the same signature at the same quality without them.</li>
+<li><strong>Save at the highest JPG quality.</strong> Less compression keeps more detail. On its own it can just about clear a low minimum like SSC's, but not a 30 KB one, as the numbers above show.</li>
+<li><strong>Add padding inside the file.</strong> A JPG can carry comment sections that image viewers ignore. Filling one with harmless text raises the byte count without touching a single pixel. Size checks on upload forms look at the file's total bytes, and the padding counts towards them.</li>
+</ol>
+<p>Things people try that cause new problems:</p>
+<ul>
+<li><strong>Making the image bigger than the required pixels.</strong> The KB goes up, but the pixel check fails instead. If the form says 360 × 120, send exactly 360 × 120.</li>
+<li><strong>Adding grain, a coloured border or a grey background.</strong> These add bytes by changing the picture. A signature on a muddy background can be rejected as unclear, and many forms ask for a white background anyway.</li>
+<li><strong>Renaming a PNG or HEIC file to .jpg.</strong> The name changes, the format doesn't. A form that checks the real format will refuse it.</li>
+<li><strong>Changing the DPI number.</strong> DPI is a single value stored in the file. Changing it does not change the pixels and barely changes the size.</li>
+</ul>
+<p>A word on fairness: the minimum exists so people don't upload tiny, unreadable images. Padding only makes sense once the image is at the right pixel size and clearly readable. It adds bytes, not detail, so it won't rescue a blurred signature.</p>
+
+<h2>Increase photo size in KB with Exam Form Ready</h2>
+<p><a href="/exam-form-ready">Exam Form Ready</a> does all three steps for you and runs in your browser, so the image is not uploaded to our server. It first saves the JPG at 98% quality. If that is still below the minimum, it adds padding until the file is just inside the allowed range, and tells you it did.</p>
+<ol>
+<li>Open <a href="/exam-form-ready">Exam Form Ready</a> and pick your exam's tab, for example <a href="/exam-form-ready/ssc">SSC</a> or <a href="/exam-form-ready/rrb">RRB</a>. If your exam isn't listed, choose <strong>Custom size</strong>.</li>
+<li>In Custom size, set the <strong>Type</strong>: <strong>Photo (crop to size)</strong> for a face photo, or <strong>Signature / thumb / document image</strong> for the rest. Enter the width, height, minimum KB and maximum KB from your notification, then press Tab or click outside the last box so the card refreshes before you pick a file.</li>
+<li>Click <strong>Choose image</strong> and select the original photo or scan. Use the file from your camera or scanner, not a copy forwarded on WhatsApp, which is usually compressed and softer.</li>
+<li>For a signature, keep <strong>Clean background &amp; auto-trim</strong> ticked. It whitens the paper and crops close to the ink. For a face photo, drag the box so your face sits in the upper middle.</li>
+<li>Read the checklist under the preview. You should see ticks for the KB range, the pixel size and JPG format. If padding was added, a grey note says so.</li>
+<li>Click <strong>Download</strong>. Preset tabs save the file with a set name, such as signature.jpg. Custom size saves image.jpg, so rename it if your form wants another name.</li>
+</ol>
+<figure><img src="/images/blog/increase-photo-size-in-kb/exam-form-ready-rrb-signature-30kb-result.webp" alt="Exam Form Ready RRB signature card with a made-up signature cleaned and trimmed to 420 by 180 pixels, showing ticks for 30.3 KB within 30 to 49 KB, JPG format and the file name signature.jpg, plus a note that invisible padding was added" width="1200" height="1210" loading="lazy" decoding="async"><figcaption>The RRB preset with our test signature. The image itself was about 18 KB, so the tool padded it to 30.3 KB to clear the 30 KB minimum.</figcaption></figure>
+${T("exam-form-ready", "Exam Form Ready")}
+
+<h2>What we got in our tests</h2>
+<p>We ran the same made-up signature photo, and a made-up illustrated portrait, through the presets in Exam Form Ready. "Image data" is the size of the picture before any padding. We also decoded each padded file and compared it with an unpadded copy: the pixels were identical every time.</p>
+<p>The rules we used: SSC signature 360 × 120 pixels, 10–20 KB. RRB signature 420 × 180 pixels, 30–49 KB. IBPS photo 200 × 230 pixels, 20–50 KB. UPSC photo 400 × 500 pixels, 20–200 KB.</p>
+<table class="compare-table">
+<thead><tr><th>Test</th><th>Image data</th><th>Final file</th></tr></thead>
+<tbody>
+<tr><td>SSC signature, clean &amp; trim on</td><td>14.1 KB</td><td>14.1 KB, no padding</td></tr>
+<tr><td>SSC signature, clean &amp; trim off</td><td>8.0 KB</td><td>10.3 KB, padded</td></tr>
+<tr><td>RRB signature, clean &amp; trim on</td><td>18.3 KB</td><td>30.3 KB, padded</td></tr>
+<tr><td>RRB signature, clean &amp; trim off</td><td>15.2 KB</td><td>30.3 KB, padded</td></tr>
+<tr><td>IBPS photo (illustration)</td><td>11.9 KB</td><td>20.3 KB, padded</td></tr>
+<tr><td>UPSC photo (illustration)</td><td>39.5 KB</td><td>39.5 KB, no padding</td></tr>
+</tbody>
+</table>
+<p>Three things stand out. Cleaning and trimming made the difference for SSC: with them, the file passed on image data alone. The railway minimum of 30 KB is high enough that a clean signature needed padding either way. And our portrait is a flat illustration, which compresses more than a real photo, so a real face photo will usually land higher than 11.9 KB at the IBPS size. The rules in the table come from the notifications listed on our <a href="/exam-form-ready/ssc">SSC</a>, <a href="/exam-form-ready/rrb">RRB</a> and <a href="/exam-form-ready/ibps">IBPS</a> pages. Always check the notice for your own recruitment.</p>
+<figure><img src="/images/blog/increase-photo-size-in-kb/whole-photo-vs-cropped-signature-kb.webp" alt="Two 360 by 120 pixel versions of the same made-up signature: the whole photo shrunk with grey paper around a small signature at 4.6 KB, marked too small, and a version cropped close to the ink on white at 14.1 KB that passes without padding" width="1200" height="530" loading="lazy" decoding="async"><figcaption>Same pixel size, same signature. The version cropped close to the ink is three times the size and easier to read.</figcaption></figure>
+
+<h2>Check the size the way the portal counts it</h2>
+<p>A file can look like 10 KB on your computer and still be refused, because "KB" means two different things. Some software counts 1 KB as 1,000 bytes, some as 1,024. A 10 KB minimum could mean 10,000 bytes or 10,240 bytes, and a form rarely says which.</p>
+<p>Exam Form Ready aims for a size that passes under both readings. For a 10–20 KB rule it keeps the file between 10,496 and 19,744 bytes. Our padded SSC file was 10,560 bytes, and our RRB file was 31,040 bytes against a 30–49 KB rule.</p>
+<p>When you check a file yourself:</p>
+<ul>
+<li><strong>Windows:</strong> the Size column in File Explorer rounds up to the next whole KB, so a 9,800-byte file shows as 10 KB. Right-click the file, choose <strong>Properties</strong> and read the exact number of bytes next to <strong>Size</strong>. Ignore <strong>Size on disk</strong>, which is how much drive space the file takes up, not the file's actual size.</li>
+<li><strong>Mac:</strong> Finder counts 1 KB as 1,000 bytes. Use <strong>Get Info</strong> to see the exact byte count.</li>
+<li><strong>Any device:</strong> if you're within a few hundred bytes of the limit, don't risk it. Make the file comfortably inside the range.</li>
+</ul>
+
+<h2>Still rejected? Common causes</h2>
+<ul>
+<li><strong>The pixel size is off by a little.</strong> Some forms check dimensions as strictly as file size. A 361 × 120 image can fail a 360 × 120 rule.</li>
+<li><strong>The file isn't really a JPG.</strong> Screenshots are usually PNG. Run them through the tool, which always saves a real JPG.</li>
+<li><strong>The signature is faint or blurred.</strong> SSC's instructions say blurred, tiny or illegible signatures are rejected, and bigger file size won't change that. Sign again with a black pen on plain white paper and photograph it in daylight.</li>
+<li><strong>You uploaded the wrong copy.</strong> If you downloaded several versions, your browser usually names them signature (1).jpg, signature (2).jpg and so on. Delete the old ones before you upload.</li>
+<li><strong>The form wants a PDF, not a JPG.</strong> A PDF below its minimum is a different problem. Our guide to the <a href="/blog/please-upload-a-valid-pdf-file-error">"Please upload a valid PDF file" error</a> covers size ranges for PDFs. If you need your finished JPG inside a PDF, use <a href="/jpg-to-pdf">JPG to PDF</a>, and if a PDF is over the limit, <a href="/compress-pdf">Compress PDF</a> can bring it under an exact size.</li>
+</ul>
+<p>If your form also wants your name and the date printed under the photo, add those before you check the size. Our guide to the <a href="/blog/photo-with-name-and-date-for-exam-form">photo with name and date</a> shows how.</p>
+
+<h2>FAQ</h2>
+<h3>Does increasing the KB make my photo clearer?</h3>
+<p>No. Padding adds bytes that no viewer displays. Higher JPG quality and cropping close can make a small improvement, but a blurred original stays blurred. Start from a sharp photo.</p>
+<h3>Can I increase the KB without changing the pixel size?</h3>
+<p>Yes. That is exactly what padding does. The width and height stay the same, and in our tests the pixels were identical before and after.</p>
+<h3>Will the portal see the padding?</h3>
+<p>The file is a standard JPG that opens normally in any image viewer, and the picture on screen is the same. The padding is plain text inside a comment section of the file, which viewers skip.</p>
+<h3>Why does a site tell me to reduce the size when mine is too small?</h3>
+<p>Many free resizers only compress. If you ask one for "20 KB", it treats that as a maximum and gives you something smaller. You need a tool that works to a range, with a minimum as well as a maximum.</p>
+<h3>Does this work on a phone?</h3>
+<p>Yes. Exam Form Ready runs in the phone's browser, so you can pick a photo straight from your gallery and download the finished JPG on the phone.</p>
+`,
+  },
+  {
     slug: "photo-with-name-and-date-for-exam-form", tool: "jpg-to-pdf", date: "2026-12-19",
     title: "Photo with Name and Date for Exam Forms: Do It Right",
     description: "Make a photo with name and date printed at the bottom for Kerala PSC, TNPSC and other forms: which date to use, exact steps, tested sizes and common rejections.",
