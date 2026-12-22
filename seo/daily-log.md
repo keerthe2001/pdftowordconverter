@@ -249,3 +249,29 @@ Still to request: /blog/photo-with-name-and-date-for-exam-form, /blog/excel-to-p
 /blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
 /blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
 /exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
+
+## 2026-12-23 (blocked: Search Console access still lost)
+
+Chrome was reachable, but Search Console still says "you don't have access to this property" when
+signed in as the owner's account, for both the URL-prefix property https://pdftowordconverter.in/
+and the domain property pdftowordconverter.in. No performance, indexing, sitemap or
+404-validation data could be read, and no indexing requests were sent. This run did not click
+"Verify your ownership". The last successful Search Console read was on 2026-11-18 (access lost
+for about 5 weeks).
+
+Live checks (from Chrome):
+- Both google-site-verification meta tags are still on the home page. robots.txt allows everything
+  and points to /sitemap-index.xml.
+- /sitemap-0.xml lists 73 URLs; all 73 return 200. An unknown URL returns a real 404.
+- New post /blog/increase-photo-size-in-kb passes: 200, correct title and canonical, in
+  /sitemap-0.xml, 3/3 article images load.
+
+Changed: nothing on the site (no Search Console data to act on).
+
+Still to request: /blog/increase-photo-size-in-kb, /blog/photo-with-name-and-date-for-exam-form,
+/blog/excel-to-pdf-fit-to-page, /blog/crop-aadhaar-card-from-pdf, /blog/rotate-pdf-permanently,
+/blog/convert-pdf-to-editable-ppt, /blog/watermark-id-proof-before-sharing,
+/blog/self-attest-documents-online, /blog/copy-hindi-text-from-pdf,
+/blog/please-upload-a-valid-pdf-file-error, /blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
+/blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
+/exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
