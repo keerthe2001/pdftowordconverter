@@ -275,3 +275,23 @@ Still to request: /blog/increase-photo-size-in-kb, /blog/photo-with-name-and-dat
 /blog/please-upload-a-valid-pdf-file-error, /blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
 /blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
 /exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
+
+## 2026-12-24 (blocked: Chrome unreachable)
+
+Chrome on the owner's computer could not be reached (no connected browsers, still none after a retry
+about a minute later), so Search Console and the live site could not be checked. No performance,
+indexing, sitemap or 404-validation data could be read, and no indexing requests were sent. Search
+Console access had also been lost on every run since 2026-11-18 (last check 2026-12-23).
+
+No new blog post since 2026-12-22, and every post in seo/blog-log.md has already passed its live
+image check; only the indexing requests are still pending.
+
+Changed: nothing on the site.
+
+Still to request: /blog/increase-photo-size-in-kb, /blog/photo-with-name-and-date-for-exam-form,
+/blog/excel-to-pdf-fit-to-page, /blog/crop-aadhaar-card-from-pdf, /blog/rotate-pdf-permanently,
+/blog/convert-pdf-to-editable-ppt, /blog/watermark-id-proof-before-sharing,
+/blog/self-attest-documents-online, /blog/copy-hindi-text-from-pdf,
+/blog/please-upload-a-valid-pdf-file-error, /blog/convert-bank-statement-pdf-to-excel, /compress-pdf,
+/blog/how-to-merge-multiple-pdfs-into-one-file-free-fast, /blog/how-to-convert-word-to-pdf-free,
+/exam-form-ready, /pdf-to-word, /blog/best-page-size-and-margin-settings-for-pdf-export
