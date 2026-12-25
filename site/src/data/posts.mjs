@@ -4,6 +4,106 @@ const T = (slug, name) => `<div class="cta-box"><strong>Try it now:</strong> <a 
 
 export const POSTS = [
   {
+    slug: "pdf-to-jpg-under-200-kb", tool: "pdf-to-jpg", date: "2026-12-25",
+    title: "PDF to JPG Under 200 KB for Certificate Uploads",
+    description: "Form wants your certificate as a JPG under 200 KB? Turn the PDF page into a JPG that fits the KB range and keeps the text sharp. Tested steps and file sizes.",
+    image: { src: "/images/blog/pdf-to-jpg-under-200-kb/certificate-pdf-to-jpg-578kb-to-193kb.webp", alt: "A made-up one-page certificate PDF converted to a 1241 by 1754 pixel JPG of 578 KB, marked over 200 KB, then fitted by Exam Form Ready to 1240 by 1754 pixels at 193 KB, marked inside 100 to 200 KB", width: 1200, height: 630 },
+    body: `
+<p>Your marksheet or certificate is a PDF, maybe downloaded from DigiLocker or your board's website, but the application form has a JPG upload with a size range like 100 to 200 KB. Renaming the file won't work, and a straight conversion usually lands far over the limit. This guide shows how to go from PDF to JPG under 200 KB (or whatever range your form gives) in two steps, with the file sizes we got on a made-up certificate.</p>
+<p>Both tools used here run in your browser, so the certificate is not uploaded to our server.</p>
+
+<h2>Why forms ask for a JPG with a KB range</h2>
+<p>Recruitment and admission portals often take documents as images, and their notices set a size band rather than just a maximum. Two examples from 2026 notices:</p>
+<ul>
+<li>Yantra India Limited's <a href="https://www.recruit-gov.com/Yantra2026/files/Long_Advertisement.pdf" rel="noopener">trade apprentice advertisement No. 1457</a> (30 January 2026) asked for scanned copies of documents such as the Aadhaar card, Class 10 mark sheet, ITI mark sheet and caste certificate "in PDF or JPG/JPEG format with size 100 KB to 200 KB".</li>
+<li>The H.P. State Legal Services Authority's <a href="https://cdnbbsr.s3waas.gov.in/s3de85c801b8a305d1be311c4e47503d36/uploads/2026/05/202605141679462224.pdf" rel="noopener">notice for Driver-cum-Office Assistant posts</a> (13 May 2026) wanted the matric certificate as age proof at 100 to 500 KB in JPG, JPEG or PNG, while other certificates had to be PDF only.</li>
+</ul>
+<p>So one form can want the same kind of document as a PDF in one box and as a JPG in another, and each box has its own minimum and maximum. Those two recruitments are closed now. They're here to show how the rules are written, so read the notice for your own form.</p>
+
+<h2>What a plain conversion gives you</h2>
+<p>We made a one-page A4 certificate for a fictional board, with a fine wavy security pattern in the background like many real certificates have, and ran it through <a href="/pdf-to-jpg">PDF to JPG</a> at each quality setting. We also tested a version of the same page that looked like a phone scan, and a plain version with no background pattern. The sizes below are as our tools show them (1 KB = 1,024 bytes).</p>
+<div style="overflow-x:auto"><table class="compare-table">
+<thead><tr><th>PDF to JPG setting</th><th>Pixels</th><th>Patterned, digital PDF</th><th>Patterned, phone scan</th><th>Plain, digital PDF</th></tr></thead>
+<tbody>
+<tr><td>Screen (96 DPI)</td><td>794 × 1123</td><td>255 KB</td><td>250 KB</td><td>132 KB</td></tr>
+<tr><td>Normal (150 DPI)</td><td>1241 × 1754</td><td>578 KB</td><td>575 KB</td><td>250 KB</td></tr>
+<tr><td>High (220 DPI)</td><td>1819 × 2573</td><td>1,059 KB</td><td>1,119 KB</td><td>417 KB</td></tr>
+<tr><td>Print (300 DPI)</td><td>2481 × 3508</td><td>1,647 KB</td><td>1,777 KB</td><td>632 KB</td></tr>
+</tbody>
+</table></div>
+<p>Even the lowest setting was over 200 KB for the patterned certificate. That background is the reason: fine lines are detail, and JPG needs more data to store detail. The plain page was half the size or less at every setting. PDF to JPG is built for sharp images, not for hitting a limit, so it doesn't let you pick a target size. That is the job of the second step.</p>
+
+<h2>How to convert PDF to JPG under 200 KB</h2>
+<h3>Step 1: turn the page into a JPG</h3>
+<ol>
+<li>Open <a href="/pdf-to-jpg">PDF to JPG</a> and select the certificate PDF. If the file has a password, the tool asks for it, and the JPG you get has none.</li>
+<li>Leave <strong>Image format</strong> on JPG and set <strong>Quality</strong> to <strong>Normal (150 DPI)</strong>. That gives an A4 page about 1240 pixels wide, enough to read small print, and it's the starting point for the next step.</li>
+<li>If the PDF has more than one page, type the page you need in the <strong>Pages</strong> box, for example 1.</li>
+<li>Click <strong>Convert to images</strong> and download the JPG. One page downloads as a single JPG; several pages come as a ZIP with one JPG per page.</li>
+</ol>
+${T("pdf-to-jpg", "PDF to JPG")}
+
+<h3>Step 2: fit the JPG to the form's range</h3>
+<ol>
+<li>Open <a href="/exam-form-ready">Exam Form Ready</a> and choose the <strong>Custom size</strong> tab.</li>
+<li>Set <strong>Type</strong> to <strong>Signature / thumb / document image (fit &amp; clean)</strong>.</li>
+<li>Enter the width and height. If the notice gives pixel sizes, use those. If it doesn't, use 1240 × 1754 for an A4 page in portrait (1754 × 1240 for landscape). For a maximum of 100 KB or less, start with 794 × 1123.</li>
+<li>Enter the minimum and maximum KB from the notice, then press Tab or click outside the box so the card refreshes before you pick a file.</li>
+<li>Click <strong>Choose image</strong> and select the JPG from step 1.</li>
+<li><strong>Untick Clean background &amp; auto-trim.</strong> That option is made for signatures, and it changes a certificate in ways you don't want (see the next section).</li>
+<li>Check the ticks under the preview: the KB range, the pixel size and JPG format. Then click <strong>Download image.jpg</strong> and rename the file if the form wants a particular name.</li>
+</ol>
+<p>Exam Form Ready saves at close to the highest JPG quality that still fits under your maximum, so the file usually lands near the top of the range. That's on purpose: more bytes means sharper text. It also keeps a small safety margin, because some portals count 1 KB as 1,000 bytes and others as 1,024.</p>
+<figure><img src="/images/blog/pdf-to-jpg-under-200-kb/exam-form-ready-custom-1240x1754-100-200kb-certificate.webp" alt="Exam Form Ready Custom size panel set to Signature, thumb or document image, 1240 by 1754 pixels and 100 to 200 KB, with Clean background unticked and a made-up certificate result showing ticks for 193.2 KB, 1240 by 1754 pixels, JPG format and image.jpg" width="1200" height="1114" loading="lazy" decoding="async"><figcaption>Our patterned test certificate after step 2: 193.2 KB, inside the 100–200 KB range, with the background left as it was.</figcaption></figure>
+
+<h2>Leave "Clean background" off for certificates</h2>
+<p>The clean option flattens uneven light and turns anything pale into pure white. On a signature that's what you want. On a certificate it removes things that are supposed to be there. In our test it wiped out the security pattern, the shaded header row of the marks table and a faint "SPECIMEN" stamp across the page, and it broke up some of the table's thin lines. The file size barely changed (194 KB against 193 KB), so there was nothing to gain.</p>
+<figure><img src="/images/blog/pdf-to-jpg-under-200-kb/clean-background-off-vs-on-certificate-jpg.webp" alt="Two 1240 by 1754 pixel JPGs of the same made-up certificate side by side: with Clean background unticked the wavy security pattern, table shading and faint SPECIMEN mark are kept at 193 KB; with it ticked they are wiped out at 194 KB" width="1200" height="907" loading="lazy" decoding="async"><figcaption>Same certificate, same size range. Left: clean option off. Right: clean option on, with the background pattern and stamp gone.</figcaption></figure>
+<p>A verifier comparing your upload with the original wants to see the same document, background and all. Send it as it is.</p>
+
+<h2>Our test results for different limits</h2>
+<p>We fed the 150 DPI JPGs from step 1 into Exam Form Ready with the clean option off. "Didn't fit" means the tool showed "Couldn't fit this image in the allowed size" instead of a file.</p>
+<div style="overflow-x:auto"><table class="compare-table">
+<thead><tr><th>Pixels and range</th><th>Patterned, digital</th><th>Patterned, phone scan</th><th>Plain, digital</th></tr></thead>
+<tbody>
+<tr><td>1240 × 1754, 100–200 KB</td><td>193.2 KB</td><td>193.3 KB</td><td>188.1 KB</td></tr>
+<tr><td>1240 × 1754, 50–100 KB</td><td>Didn't fit</td><td>not tested</td><td>96.2 KB</td></tr>
+<tr><td>794 × 1123, 50–100 KB</td><td>97.4 KB</td><td>96.2 KB</td><td>not tested</td></tr>
+<tr><td>794 × 1123, 20–50 KB</td><td>Didn't fit</td><td>Didn't fit</td><td>48.1 KB</td></tr>
+<tr><td>620 × 877, 20–50 KB</td><td>48.5 KB</td><td>not tested</td><td>not tested</td></tr>
+</tbody>
+</table></div>
+<p>The pattern: when a page has a busy background, the way to fit a small limit is fewer pixels, not heavier compression. At 794 × 1123 the smallest text on our certificate, the 8.5-point line at the bottom, was still easy to read. At 620 × 877 it was readable but soft, so treat that as the floor for an A4 page with small print.</p>
+<p>The minimum KB was never a problem for a full page in our tests, because the files landed near the maximum. If a very plain document at a small pixel size comes out below the minimum, Exam Form Ready adds padding inside the file to reach it without changing the picture. Our guide on how to <a href="/blog/increase-photo-size-in-kb">increase photo size in KB</a> explains how that works.</p>
+
+<h2>Mistakes that get the upload rejected</h2>
+<ul>
+<li><strong>Renaming certificate.pdf to certificate.jpg.</strong> The name changes but the file is still a PDF. A portal that checks the real format will refuse it.</li>
+<li><strong>Screenshotting the PDF on your phone.</strong> A screenshot is often a PNG at your screen's size, often with the status bar or part of the viewer in it. Converting the page itself gives a clean JPG of just the document.</li>
+<li><strong>Uploading the wrong page.</strong> A marksheet PDF can have a cover or instructions page first. Check the page number before step 1.</li>
+<li><strong>Using a copy forwarded on WhatsApp.</strong> Forwarded images are already compressed. Start from the PDF you downloaded.</li>
+<li><strong>Cutting it fine on size.</strong> A file showing 199 KB on one computer can be over 200 KB on a portal that counts differently. Exam Form Ready keeps the margin for you; if you use another tool, aim a few KB under the maximum.</li>
+<li><strong>Pixel sizes that don't match the page shape.</strong> If a notice asks for, say, a square image, the tool fits the whole page inside it and fills the rest with white. Nothing gets cut off, but the page will look small. Use the exact sizes only when the notice gives them.</li>
+</ul>
+
+<h2>When the form takes the PDF instead</h2>
+<p>If the upload box accepts PDF as well, check its range before choosing. A certificate generated as a digital PDF can be quite small: our test PDF was 78 KB, which is below a 100 KB minimum. In that case the JPG route above is the easy way to land inside the range. If your PDF is too big rather than too small, <a href="/compress-pdf">Compress PDF</a> can shrink it to an exact size while keeping text sharp, and our guide to the <a href="/blog/please-upload-a-valid-pdf-file-error">"Please upload a valid PDF file" error</a> covers the other checks portals run on PDFs.</p>
+<p>For a two-page document, such as a marksheet with marks on the back, step 1 gives you one JPG per page. Our tools don't combine two pages into one image, so check whether the form has a box for each page or takes a PDF for that document. For an ID card that sits on an A4 page, see <a href="/blog/crop-aadhaar-card-from-pdf">how to crop the card out first</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Which DPI should I choose in PDF to JPG?</h3>
+<p>Normal (150 DPI) for an A4 page. It's sharp enough for small print and leaves room for the second step to fit almost any range. Higher settings only make a bigger file that then has to be shrunk again.</p>
+<h3>Can I convert a PDF to JPG under 100 KB?</h3>
+<p>Yes. In step 2, enter your range and use 794 × 1123 pixels for an A4 page if the notice doesn't set a size. Our patterned certificate came out at 97.4 KB that way, with the small print readable.</p>
+<h3>Does this change what the certificate says?</h3>
+<p>No. The page is redrawn as an image at a set size and saved as a JPG. The content stays the same as long as you leave the clean option off.</p>
+<h3>Is my certificate uploaded anywhere?</h3>
+<p>No. PDF to JPG and Exam Form Ready both work inside your browser, so the file stays on your device.</p>
+<h3>Does it work on a phone?</h3>
+<p>Yes, both tools open in a phone's browser. Your browser saves the JPG, usually in the Downloads folder, and you can pick it from there in the form's upload box.</p>
+`,
+  },
+  {
     slug: "increase-photo-size-in-kb", tool: "jpg-to-pdf", date: "2026-12-22",
     title: "Increase Photo Size in KB for Exam and Job Forms",
     description: "Form says your photo or signature is below the minimum KB? Increase photo size in KB without blurring it: tested steps for SSC 10–20 KB and RRB 30–49 KB.",
